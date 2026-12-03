@@ -1,0 +1,35 @@
+\section{Restrictions on the tails of the publication rule}\label{sec:tails}
+This section shows that two designs identify effect laws with arbitrary tails once one number is known: the ratio of the publication probabilities far out in the two tails. It then shows that this number cannot be replaced by the weaker assumption that selection increases with $|Z|$ on each side of zero.
+
+Many selection models in meta-analysis let the publication probability depend on the two-sided $p$-value $2\Phi(-|z|)$, for example as a step function (Hedges, 1992; Vevea and Hedges, 1995) or as a monotone function (Rufibach, 2011, Section~2). Such a rule is \emph{symmetric}: $w(z)=\psi(|z|)$. If $\psi$ is nondecreasing and not identically zero, its limits at $\pm\infty$ are equal and positive. The next result needs only the ratio of the two limits.
+
+\begin{proposition}[Known relative publication probabilities in the tails]\label{prop:tails}
+Fix $\lambda\in(0,\infty)$. Consider selection functions with strictly positive limits $w_-$ and $w_+$ at $-\infty$ and $+\infty$ and with $w_+/w_-=\lambda$. Within this class, the published laws at any two distinct precisions identify $F$, and $w$ up to scale, with no restriction on $F$. In particular two precisions suffice when every candidate rule is symmetric, $w(z)=\psi(|z|)$ with $\psi$ nondecreasing and not identically zero. One precision does not suffice, even with symmetric rules strictly increasing in $|z|$ and with the publication rate known.
+\end{proposition}
+
+The construction of Theorem~\ref{th:skew} shows why the tail ratio matters. There $w_+/w_-=7(1-d)/(1+d)$, which runs from $21$ to $7/3$ as $d$ runs from $-1/2$ to $1/2$. Requiring a common ratio excludes this family, whatever the tails of the effect distribution.
+
+\begin{proof}
+Use $u_F$, $u_G$ and $T$ from the proof of Theorem~\ref{th:light}, with precisions $a>b$, and let $R=u_F/u_G=h_a^F/h_a^G$ for two observationally equivalent candidates. At precision $a$ the common published density gives $R=(c_a^F/c_a^G)\,w_G/w_F$ almost everywhere on the publication set, with one constant for both tails. The candidates have the same tail ratio $\lambda$, so $w_{G,+}/w_{F,+}=w_{G,-}/w_{F,-}$, and $R$ agrees almost everywhere in each tail with a function tending to the same finite positive limit $\ell$. Since $R$ is continuous, $R(z)\to\ell$ as $z\to\pm\infty$, and so $m=\inf R>0$ and $M=\sup R<\infty$.
+
+\emph{An averaging identity.} Given $X_0=x$ under $S$, reweight the conditional law of $Y_0$ by $u_G(Y_0)/(Tu_G)(x)$. This gives a probability kernel $P(x,\dd y)$ with a strictly positive density on the whole line, and $\int R(y)P(x,\dd y)=Tu_F(x)/Tu_G(x)$. Step~1 of the proof of Theorem~\ref{th:light}, which used no moment condition, gives $u_FTu_G=Cu_GTu_F$, that is, $R(x)=C\int R(y)P(x,\dd y)$.
+
+\emph{The constant is one and $R$ is constant.} Taking suprema and infima gives $M\le CM$ and $m\ge Cm$, so $C=1$. If $R$ differed somewhere from its common limit at $\pm\infty$, it would attain a global maximum above that limit or a global minimum below it. At such a point the average of $R$ under the strictly positive kernel would lie strictly inside the extreme value, contradicting $R=\int R\,\dd P$. Hence $R$ is constant. Normalisation, Gaussian deconvolution and~\eqref{eq:model} complete the identification.
+
+\emph{One precision.} Fix $a>0$, let $G=\N(0,4)$ and $F=\tfrac12\N(0,4)+\tfrac12\N(0,1)$, so the effect variances are $4$ and $5/2$. The ratio $\Lambda(z)=h_a^F(z)/h_a^G(z)$ equals $1/2+A\exp(-Bz^2)$ with $A,B>0$, because the narrower component stays narrower after sampling. Set $J(z)=1-\tfrac12e^{-z^2}$, $w_F=J/(2\Lambda)$ and $w_G=J/2$. Both lie in $(0,1]$, are symmetric and increase strictly with $|z|$, because $J$ increases and $\Lambda$ decreases in $|z|$. They give the same published subdensity $Jh_a^G/2$, hence the same publication rate, while the effect laws differ.
+\end{proof}
+
+The positive part of Proposition~\ref{prop:tails} cannot be weakened to monotonicity on each side of zero.
+
+\begin{proposition}[Asymmetric two-sided selection does not identify]\label{prop:asym}
+Fix standard errors $s<t$ and $v>st$, and let $f_d$, $K_*$ and $h=H(K_*z)$ be as in Theorem~\ref{th:skew}. For $|d|\le1/2$ define
+\[
+   w_d(z)=\frac{1+|h(z)|}{8\{1+dh(z)\}} .
+\]
+Each $w_d$ is continuous, takes values in $[1/8,1/2]$, and increases strictly with $|z|$ on each side of zero. Its tail limits are $w_+=1/\{4(1+d)\}$ and $w_-=1/\{4(1-d)\}$, so $w_+/w_-=(1-d)/(1+d)$ ranges over $[1/3,3]$. The models $(f_d,w_d)$, $|d|\le1/2$, have the same registry law, while their means~\eqref{eq:means} fill an interval symmetric about zero. At $s=1$, $t=2$, $v=4$ the interval is $[-0.691,0.691]$. For every $d$ the design with standard error 1 publishes the fraction $1/8+\arctan(K_*\sqrt5)/(4\pi)\approx0.1955$ and the design with standard error 2 the fraction $1/8+\arctan(K_*\sqrt2)/(4\pi)\approx0.1774$.
+\end{proposition}
+\begin{proof}
+By~\eqref{eq:slope}, $w_d(z)h_a^{F_d}(z)=\tfrac18\phi_{1+va^2}(z)\{1+|H(K_*z)|\}$ at both designs, independent of $d$. For $z>0$, $\partial w_d/\partial h=(1-d)/\{8(1+dh)^2\}>0$. For $z<0$, writing $h=-|h|$, $\partial w_d/\partial|h|=(1+d)/\{8(1-d|h|)^2\}>0$. In both cases $|h|$ increases with $|z|$. The function $(1+x)/\{8(1+|d|x)\}$ increases on $[0,1]$, so the minimum $1/8$ is attained at $z=0$, and the supremum $2/\{8(1-|d|)\}\le1/2$ is approached in one tail. The tail limits follow from $h\to\pm1$. Finally, for $Y\sim\N(0,\varsigma^2)$ and an independent standard normal $N$, $|H(cY)|=P(|N|<c|Y|\mid Y)$, so $\E|H(cY)|=P(|N/Y|<c)=(2/\pi)\arctan(c\varsigma)$. With $\varsigma^2=1+va^2$ this gives the publication rates.
+\end{proof}
+
+At $d=0$ the rule is symmetric. So a symmetric truth can be matched by asymmetric alternatives with different means, unless symmetry, or the tail ratio, is imposed on every candidate.

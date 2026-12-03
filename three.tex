@@ -1,0 +1,60 @@
+\section{Three designs can certify a Gaussian law against arbitrary alternatives}\label{sec:certify}
+This appendix proves that three standard errors certify a Gaussian effect law. A parametric identification result usually assumes that every candidate belongs to the chosen family; here the observations can do more. Once a Gaussian explanation fits at three different standard errors, no other effect distribution can fit those same population laws, even if it is skewed, discrete or heavy-tailed.
+
+\begin{theorem}[A Gaussian explanation is unique among all effect laws]\label{th:three-global}
+Under the model of Section~\ref{sec:model}, suppose three distinct design points have observable conditional published laws. If a Gaussian effect law $G=\N(m,v)$, including a point mass when $v=0$, is compatible with those laws, then every compatible probability law $F$ equals $G$. The unknown common publication rule is identified up to scale. The competitors may use different publication rules and different latent design frequencies.
+\end{theorem}
+
+\begin{proof}
+Use standard errors $0<s_1<s_2<s_3$ throughout this proof. Write subscripts $12$ and $23$ for the ordered pairs $(s_1,s_2)$ and $(s_2,s_3)$, and abbreviate the unselected density $h_{1/s}^F$ to $f_s^F$ at standard error $s$. The selection ratio identity gives
+\[
+ \frac{f_s^F(z)}{f_s^G(z)}=C_s \rho(z),\qquad s\in\{s_1,s_2,s_3\},\quad C_s>0.
+\]
+Indeed, the three ratios are proportional on the common publication set. Cross multiplication and real analyticity extend the proportionalities to the whole line. Take $\rho =f_{s_1}^F/f_{s_1}^G$, a strictly positive continuous function. The aim is to show it is constant.
+
+\paragraph{Adding noise relates two designs.}
+For $s<t$, we may construct an estimator standardised at $t$ by adding independent normal noise to the one at $s$:
+\[
+ Z_t=(s/t)Z_s+\sqrt{1-s^2/t^2}\,N,\qquad N\sim\N(0,1).
+\]
+This auxiliary coupling gives the correct marginals under every $F$. Under the Gaussian reference $G$, the conditional distribution of $Z_s$ given $Z_t=x$ is normal with mean $r_{st}x+d_{st}$ and variance $V_{st}$, where elementary Gaussian regression gives
+\[
+ r_{st}=\frac{t(s^2+v)}{s(t^2+v)},\qquad
+ d_{st}=\frac{m(t^2-s^2)}{s(t^2+v)},\qquad
+ V_{st}=\frac{(s^2+v)(t^2-s^2)}{s^2(t^2+v)}.
+\]
+The marginal likelihood ratio at $Z_t$ is the conditional expectation under $G$ of the likelihood ratio at $Z_s$. Consequently, for $N$ standard normal,
+\begin{equation}\label{eq:h-eigen}
+ K_{st}\rho(x):=\E \rho(r_{st}x+d_{st}+\sqrt{V_{st}}N)= (C_t/C_s) \rho(x).
+\end{equation}
+All expectations here are finite as they equal finite density ratios. Positivity also permits iterated integration below.
+
+\paragraph{Two orders of adding noise give a rigidity equation.}
+Use $K_{12}$ and $K_{23}$ in either order. By \eqref{eq:h-eigen} both compositions give the same multiple of $\rho$. Each is a Gaussian average centred at an affine function of $x$. Both affine functions have the same slope $r_{12}r_{23}>0$. Their intercepts may differ. Their variances are $r_{23}^2V_{12}+V_{23}$ and $r_{12}^2V_{23}+V_{12}$. The absolute difference of the variances simplifies to
+\[
+ \Delta=\frac{v(s_2^2-s_1^2)(s_3^2-s_1^2)(s_3^2-s_2^2)}{s_1^2s_2^2(s_3^2+v)^2}.
+\]
+Assume first that $v>0$, so $\Delta>0$. Let $P_\nu$ denote convolution with a centred Gaussian of variance $\nu$. Relabelling the common affine argument as $y$, the equality says $P_e\rho(y)=P_{e+\Delta}\rho(y+k)$ for some $e>0$ and constant $k$. Since $P_{e+\Delta}\rho$ is finite everywhere, $P_\Delta \rho$ is finite and continuous: on any compact set of centres its integrand is dominated by a constant times the wider Gaussian kernel at a fixed centre. We may cancel $P_e$ to get
+\begin{equation}\label{eq:drift-harmonic}
+ \rho(y)=\E \rho(y+k+\sqrt\Delta N).
+\end{equation}
+For clarity, if $P_e\psi_1=P_e\psi_2<\infty$ at all real centres for two non-negative functions, then the finite measures $e^{-t^2/(2e)}\psi_1(t)\,dt$ and $e^{-t^2/(2e)}\psi_2(t)\,dt$ have equal bilateral Laplace transforms everywhere. Uniqueness of the moment-generating function makes the measures equal. Continuity gives pointwise equality here. This justifies cancellation for possibly unbounded $\rho$.
+
+\paragraph{Positive solutions under both design comparisons are constant.}
+Equation~\eqref{eq:drift-harmonic} is a classical convolution equation of the type studied by Deny (1960). The following direct argument also uses the two design-specific affine kernels. Iterating~\eqref{eq:drift-harmonic} expresses $\rho(y)$ as a Gaussian average with mean $y+nk$ and variance $n\Delta$. Completing the square shows that $\log \rho(y)+(y+nk)^2/(2n\Delta)$ is convex in $y$: apart from a constant it is a log Laplace transform with an affine argument. Subtract its affine part and let $n\to\infty$. Thus $L=\log \rho$ is convex. For any supporting slope $p$ of $L$ at $y$, \eqref{eq:drift-harmonic} gives
+\[
+ 1\geq \E\exp\{p(k+\sqrt\Delta N)\}=\exp\{pk+p^2\Delta/2\}.
+\]
+All supporting slopes belong to the bounded interval with endpoints $0$ and $-2k/\Delta$. Hence $L$ is globally Lipschitz, with some constant $B$. For either of the kernels in \eqref{eq:h-eigen}, abbreviate its coefficients to $r,d,V$. Lipschitz continuity bounds the ratio $K_{st}\rho(x)/\rho(rx)$ between the positive constants $\E e^{-B|d+\sqrt V N|}$ and $\E e^{B|d+\sqrt V N|}$. Thus $L(x)-L(rx)$ is bounded uniformly in $x$. Convexity and Lipschitz continuity imply that both limiting slopes $\ell_\pm=\lim_{x\to\pm\infty} L(x)/x$ exist and are finite. Dividing the bounded difference by $x$ gives $(1-r)\ell_\pm=0$. At least one of $r_{12}$ and $r_{23}$ differs from one, since $r_{st}=1$ requires $v=st$. Both limiting slopes are zero. A convex function whose two limiting slopes are zero is constant.
+
+\paragraph{The point-mass boundary.}
+If $v=0$, direct Gaussian division gives
+\[
+ \rho(z)=e^{-mz/s_1+m^2/(2s_1^2)}\int \exp\!\left(\theta z/s_1-\theta^2/(2s_1^2)\right)\,dF(\theta).
+\]
+Consequently $\log \rho$ is convex. The two composed kernels now have the same variance, and the absolute difference of their intercepts equals $|m|(s_2-s_1)(s_3-s_1)(s_3-s_2)/\{s_1s_2(s_3^2+v)\}$. If $m\ne0$, cancellation of their common Gaussian convolution makes $\rho$ periodic with a non-zero period. A continuous periodic log-convex function is constant. If $m=0$, all reference densities are standard normal, so integrating $C_s\rho$ against this one density gives $C_s=C_t$. Thus $f_s^F=f_t^F$ at two different standard errors. Removing the common standard normal error by characteristic functions gives $\Theta/s\stackrel{d}=\Theta/t$, which forces $\Theta=0$ almost surely by iteration of the scaling.
+
+Finally, constant likelihood ratios between normalised densities equal one. Gaussian deconvolution of $f_{s_1}^F=f_{s_1}^G$ gives $F=G$, after which division recovers the common publication function up to scale.
+\end{proof}
+
+The theorem requires that at least one compatible distribution is Gaussian. It leaves open global identification between two arbitrary non-Gaussian laws at three designs.

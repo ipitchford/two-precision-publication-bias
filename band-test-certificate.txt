@@ -1,0 +1,5 @@
+PASS: 344 labelled group assignments checked by brute force, including ties.
+PASS: all separated four-versus-four scores give D=1 and p=1/35.
+Published studies: 4 lower precision, 4 higher.
+Two-sample KS statistic: 1
+Inclusive conditional permutation p-value: 1/35 (0.028571429)

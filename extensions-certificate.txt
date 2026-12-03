@@ -1,0 +1,21 @@
+PASS  z>0: published subdensity phi(1+|h|)/8 does not depend on d
+PASS  z<0: published subdensity phi(1+|h|)/8 does not depend on d
+PASS  z>0: dw/dh = (1-d)/(8(1+dh)^2) > 0 for |d|<1
+PASS  z<0: dw/d|h| = (1+d)/(8(1-d|h|)^2) > 0 for |d|<1
+PASS  tail ratio w+/w- = (1-d)/(1+d)
+PASS  rule takes values in [1/8, 1/2]: (1+x)/(8(1+|d|x)) increases in x, so the minimum 1/8 is at z=0
+PASS  tail ratio ranges over [1/3, 3]
+PASS  K(1)^2 = K(1/2)^2 = 3/10 at s=1, t=2, v=4
+PASS  published subdensities agree for d=-1/2,0,1/2 at 14 (a,z) points (max diff 7.17e-43)
+PASS  publication rate at a=1.0: 0.195511777106 (closed form 1/8+atan(K sigma_a)/(4 pi))
+PASS  publication rate at a=0.5: 0.177446172093 (closed form 1/8+atan(K sigma_a)/(4 pi))
+PASS  endpoint means +-0.690988
+PASS  mgf E exp(l Theta) = exp(l^2 v/2)[1 + d H(c l)] at 8 points
+PASS  |H(x)-H'(0)x| <= x^2/sqrt(3 pi) on (0,30] (max ratio 0.161931 <= 0.325735)
+PASS  d=0.5: sub-Gaussian proxy on grid 4.34468 <= v + 2|d|c^2/sqrt(3 pi) = 4.97721
+PASS  d=0.05: sub-Gaussian proxy on grid 4.04721 <= v + 2|d|c^2/sqrt(3 pi) = 4.09772
+INFO  KS distance 0.1: n = m = 2925 published studies per band guarantee power 0.8 at level 0.05
+INFO  KS distance 0.2: n = m = 732 published studies per band guarantee power 0.8 at level 0.05
+PASS  K(1/3)^2 = 27/130
+INFO  third design at SE 3, P_(d=1/2) vs P_0 (means 0.691 vs 0): per-study chi-square bound 0.002639; TV bound reaches 1/2 only for N >= 263
+All checks passed.

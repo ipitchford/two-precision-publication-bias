@@ -1,0 +1,221 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 3 December 2026 for 0.1.0-candidate from the dated searches and source reading of the internal AI-assisted review (3 December 2026), the bibliography in manuscript.tex, REVIEW_SUMMARY.md and the paper (Sections 1 and 10). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "Sharp two-design threshold: two standard errors s < t identify the effect law when every candidate has E exp(Theta^2/(2st)) finite, and the coefficient is sharp under smooth rules increasing in signed z (registry experiment)",
+   "unit": "statement",
+   "paperLocation": "Theorems 2 and 5; Corollary 3; Sections 3-4",
+   "searches": [
+    {
+     "date": "2026-12-03",
+     "corpus": "OpenAlex forward citations of Andrews and Kasy (2019) (548 records, filtered by identification, selection-model, deconvolution and nonparametric terms; screened by title, abstracts read for candidates) and OpenAlex keyword searches",
+     "query": "identification of publication bias with few standard errors; two precision levels; selection model nonparametric identification; equal published z-distributions across precision"
+    },
+    {
+     "date": "2026-12-03",
+     "corpus": "the load-bearing cited works, read: Andrews and Kasy (2019) main text and online supplement, Ganong-Garg-Kasy IZA DP 18758, Chabe-Ferret online chapter, Card and Krueger (1995), Miao and Tchetgen Tchetgen (2016, arXiv version)",
+     "query": "AK Proposition 3 and Section IV.C; supplement remark after the proof of Proposition 3; toolkit Section 5.1.2, eq. (17), Appendix F; uniqueness remark; size-significance test; shadow-variable identification statement"
+    }
+   ],
+   "closestPriorWork": "Andrews and Kasy 2019, Proposition 3 (interval of standard errors); Ganong-Garg-Kasy 2026 Section 5.1.2 (two-standard-error illustration); Chabe-Ferret (uniqueness step noted as missing)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no prior two-design identification threshold or non-identification construction was found in the forward-citation screen"
+  },
+  {
+   "claim": "Tail conditions: a known ratio of tail publication limits identifies with arbitrary tails; asymmetric two-sided monotone selection does not",
+   "unit": "statement",
+   "paperLocation": "Propositions 6 and 7; Section 5",
+   "searches": [
+    {
+     "date": "2026-12-03",
+     "corpus": "OpenAlex forward citations of Andrews and Kasy (2019) (548 records, filtered by identification, selection-model, deconvolution and nonparametric terms; screened by title, abstracts read for candidates) and OpenAlex keyword searches",
+     "query": "identification of publication bias with few standard errors; two precision levels; selection model nonparametric identification; equal published z-distributions across precision"
+    },
+    {
+     "date": "2026-12-03",
+     "corpus": "the load-bearing cited works, read: Andrews and Kasy (2019) main text and online supplement, Ganong-Garg-Kasy IZA DP 18758, Chabe-Ferret online chapter, Card and Krueger (1995), Miao and Tchetgen Tchetgen (2016, arXiv version)",
+     "query": "AK Proposition 3 and Section IV.C; supplement remark after the proof of Proposition 3; toolkit Section 5.1.2, eq. (17), Appendix F; uniqueness remark; size-significance test; shadow-variable identification statement"
+    }
+   ],
+   "closestPriorWork": "Andrews and Kasy 2019 (symmetric selection examples); Hedges 1992 and Vevea-Hedges 1995 (step selection models)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the tail-ratio condition and its sharp converse were not found"
+  },
+  {
+   "claim": "Gaussian duality at two designs, certification at three designs, step selection from one design, discrete designs for arbitrary laws",
+   "unit": "statement",
+   "paperLocation": "Theorems 8, 10 and 14; Proposition 9; Sections 6-7, Appendix A",
+   "searches": [
+    {
+     "date": "2026-12-03",
+     "corpus": "OpenAlex forward citations of Andrews and Kasy (2019) (548 records, filtered by identification, selection-model, deconvolution and nonparametric terms; screened by title, abstracts read for candidates) and OpenAlex keyword searches",
+     "query": "identification of publication bias with few standard errors; two precision levels; selection model nonparametric identification; equal published z-distributions across precision"
+    },
+    {
+     "date": "2026-12-03",
+     "corpus": "the load-bearing cited works, read: Andrews and Kasy (2019) main text and online supplement, Ganong-Garg-Kasy IZA DP 18758, Chabe-Ferret online chapter, Card and Krueger (1995), Miao and Tchetgen Tchetgen (2016, arXiv version)",
+     "query": "AK Proposition 3 and Section IV.C; supplement remark after the proof of Proposition 3; toolkit Section 5.1.2, eq. (17), Appendix F; uniqueness remark; size-significance test; shadow-variable identification statement"
+    },
+    {
+     "date": "2026-12-03",
+     "corpus": "shadow-variable and missing-data identification literature and Gaussian convolution uniqueness results cited in the paper (Miao et al. 2016, 2024; d'Haultfoeuille 2010; Deny 1960; Lin and Dou 2021)",
+     "query": "analytic continuation and convolution uniqueness for Gaussian mixtures; identification with a shadow variable"
+    }
+   ],
+   "closestPriorWork": "Andrews and Kasy 2019 (step-function identification; supplement remark on Gaussian effects); Jamison 1974 (product scalings)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the duality and the narrowing of the supplement remark are new within the searches; step identification extends the credited AK result"
+  },
+  {
+   "claim": "Two precision bands have equal published z-laws iff every effect is zero; exact permutation KS test with a power bound; no uniform power",
+   "unit": "statement",
+   "paperLocation": "Propositions 11-13; Section 8",
+   "searches": [
+    {
+     "date": "2026-12-03",
+     "corpus": "OpenAlex forward citations of Andrews and Kasy (2019) (548 records, filtered by identification, selection-model, deconvolution and nonparametric terms; screened by title, abstracts read for candidates) and OpenAlex keyword searches",
+     "query": "identification of publication bias with few standard errors; two precision levels; selection model nonparametric identification; equal published z-distributions across precision"
+    },
+    {
+     "date": "2026-12-03",
+     "corpus": "the load-bearing cited works, read: Andrews and Kasy (2019) main text and online supplement, Ganong-Garg-Kasy IZA DP 18758, Chabe-Ferret online chapter, Card and Krueger (1995), Miao and Tchetgen Tchetgen (2016, arXiv version)",
+     "query": "AK Proposition 3 and Section IV.C; supplement remark after the proof of Proposition 3; toolkit Section 5.1.2, eq. (17), Appendix F; uniqueness remark; size-significance test; shadow-variable identification statement"
+    }
+   ],
+   "closestPriorWork": "Card and Krueger 1995, Egger et al. 1997, Stanley 2005 and 2008 (size-significance tests); Ganong-Garg-Kasy Appendix F (band plots)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "band plots and regression tests are credited; the exact equivalence and its test were not found"
+  },
+  {
+   "claim": "Method: matching density ratios converted into observationally equivalent selection rules; analytic continuation of Gaussian convolutions; exact rational and symbolic certificates for worked instances",
+   "unit": "method",
+   "paperLocation": "Lemma 1; Sections 3, 7 and Appendix A",
+   "searches": [
+    {
+     "date": "2026-12-03",
+     "corpus": "the load-bearing cited works, read: Andrews and Kasy (2019) main text and online supplement, Ganong-Garg-Kasy IZA DP 18758, Chabe-Ferret online chapter, Card and Krueger (1995), Miao and Tchetgen Tchetgen (2016, arXiv version)",
+     "query": "AK Proposition 3 and Section IV.C; supplement remark after the proof of Proposition 3; toolkit Section 5.1.2, eq. (17), Appendix F; uniqueness remark; size-significance test; shadow-variable identification statement"
+    },
+    {
+     "date": "2026-12-03",
+     "corpus": "shadow-variable and missing-data identification literature and Gaussian convolution uniqueness results cited in the paper (Miao et al. 2016, 2024; d'Haultfoeuille 2010; Deny 1960; Lin and Dou 2021)",
+     "query": "analytic continuation and convolution uniqueness for Gaussian mixtures; identification with a shadow variable"
+    }
+   ],
+   "closestPriorWork": "Andrews and Kasy 2019 (ratio argument); Deny 1960 and Lin-Dou 2021 (convolution uniqueness)",
+   "verdict": "known-cited",
+   "verdictNote": "the techniques are standard and credited; their use for few precision levels is new within the searches"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Andrews, I. and Kasy, M., American Economic Review 109(8), 2766-2794 (2019), with online supplement",
+   "usedFor": "model, Proposition 3, Section IV.C, supplement remark on Gaussian effects",
+   "readWhat": "main text and online supplement (whole documents read during the internal review)",
+   "evidenceLocator": "https://doi.org/10.1257/aer.20180310",
+   "date": "2026-12-03"
+  },
+  {
+   "citation": "Ganong, P., Garg, A. and Kasy, M., NBER WP 35403 / IZA DP 18758 (2026)",
+   "usedFor": "two-standard-error illustration (Section 5.1.2, eq. 17) and Appendix F band plots",
+   "readWhat": "IZA discussion paper version (whole document read during the internal review)",
+   "evidenceLocator": "https://doi.org/10.3386/w35403",
+   "date": "2026-12-03"
+  },
+  {
+   "citation": "Chabe-Ferret, S., Statistical tools for causal inference, chapter on meta-analysis and publication bias (online book)",
+   "usedFor": "uniqueness remark",
+   "readWhat": "online chapter (read during the internal review)",
+   "evidenceLocator": "https://chabefer.github.io/STCI/meta.html",
+   "date": "2026-12-03"
+  },
+  {
+   "citation": "Card, D. and Krueger, A. B., American Economic Review 85(2), 238-243 (1995)",
+   "usedFor": "size-significance comparison",
+   "readWhat": "author-hosted text (whole document read during the internal review)",
+   "evidenceLocator": "https://eml.berkeley.edu/~card/papers/time%20minwage.pdf",
+   "date": "2026-12-03"
+  },
+  {
+   "citation": "Miao, W. and Tchetgen Tchetgen, E. J., Biometrika 103(2), 475-482 (2016)",
+   "usedFor": "shadow-variable identification statement (p. 476)",
+   "readWhat": "arXiv:1509.04508 version (whole document read during the internal review)",
+   "evidenceLocator": "https://doi.org/10.1093/biomet/asw016",
+   "date": "2026-12-03"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Necessity of the pairwise integrability condition in Theorem 2",
+   "closingQuestion": "Is the pairwise condition necessary, not only the single-law threshold?",
+   "triedOrSearched": "Remark 4 treats the boundary case; reviewers checked the construction",
+   "estimatedCost": "days to weeks",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "requires a new two-law construction; stated as open in the paper"
+  },
+  {
+   "limitation": "Global identification at three designs between two non-Gaussian laws",
+   "closingQuestion": "Does a known uniqueness theorem settle three designs without a Gaussian candidate?",
+   "triedOrSearched": "convolution uniqueness results (Deny; Lin and Dou) and the operator-grid check",
+   "estimatedCost": "weeks",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "no known result applies; stated as open"
+  },
+  {
+   "limitation": "How often meta-analyses have few standard-error levels; no empirical re-analysis",
+   "closingQuestion": "Is there a cheap survey of standard-error dispersion in published meta-analyses?",
+   "triedOrSearched": "searched in the forward-citation screen; none found",
+   "estimatedCost": "a separate empirical project",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "outside the scope of this theoretical paper"
+  },
+  {
+   "limitation": "No power comparison of the band test with Egger or PET tests",
+   "closingQuestion": "Would a small simulation settle relative power?",
+   "triedOrSearched": "Proposition 13 shows no uniform ranking over selection rules",
+   "estimatedCost": "days",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "any comparison depends on the selection rule chosen; stated as not done"
+  },
+  {
+   "limitation": "Model assumptions: known standard errors, Gaussian sampling error, effects independent of precision, one rule for all designs",
+   "closingQuestion": "Do the results extend when precision predicts effects?",
+   "triedOrSearched": "Chen (2026) treats precision-dependent effects in empirical Bayes; credited",
+   "estimatedCost": "a separate research programme",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "outside the maintained model"
+  },
+  {
+   "limitation": "Sharpness of the abstract claim for rules merely monotone in |z|",
+   "closingQuestion": "Does the construction extend to rules monotone in |z|?",
+   "triedOrSearched": "Proposition 7 gives the asymmetric construction; the abstract was restricted accordingly",
+   "estimatedCost": "hours",
+   "decision": "CLOSED",
+   "cheap": true
+  }
+ ],
+ "extensionScout": {
+  "by": "internal AI-assisted review (Claude panel and lead; Codex audit)",
+  "date": "2026-12-03",
+  "proposals": [
+   "sub-Gaussian reading of the threshold",
+   "converse to the tail condition",
+   "step selection from one design",
+   "power bound and no-uniform-power result for the band test",
+   "finite-sample reading at a third design",
+   "necessity of the pairwise condition",
+   "non-Gaussian three-design identification",
+   "sparse designs n = 2^j"
+  ],
+  "actions": [
+   "Corollary 3, Proposition 7, Proposition 9, Propositions 12 and 13, Remark 4 and Section 9 added and audited",
+   "necessity, non-Gaussian three-design identification and sparse designs not attempted; recorded as open"
+  ]
+ }
+}

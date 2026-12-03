@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+jobs:
+  replay:
+    name: Manifest; all checks under python -I -O; output comparison; negative controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Install pinned packages
+        run: python3 -m pip install --quiet -r requirements.txt
+      - name: Replay every check in a fresh copy under python -I -O (each script exits nonzero on failure)
+        run: |
+          set -e
+          D="$RUNNER_TEMP/pkg"; O="$RUNNER_TEMP/out"; mkdir -p "$D" "$O"; cp *.py *.csv "$D/"; cd "$D"
+          python3 -I -c 'import platform, sympy, mpmath, numpy, scipy, matplotlib; print("Python", platform.python_version(), platform.platform(), "sympy", sympy.__version__, "mpmath", mpmath.__version__, "numpy", numpy.__version__, "scipy", scipy.__version__, "matplotlib", matplotlib.__version__)'
+          python3 -I -O verify.py > "$O/certificate.txt"
+          python3 -I -O verify_extensions.py > "$O/extensions-certificate.txt"
+          python3 -I -O verify_operator_grid.py > "$O/operator-grid-certificate.txt"
+          { python3 -I -O verify_band_test.py; python3 -I -O band_test.py example-published-studies.csv --cutoff 3/4; } > "$O/band-test-certificate.txt"
+          python3 -I -O quadrature.py > "$O/quadrature-output.txt"
+          python3 -I -O draw_witness.py
+          test -s witness.pdf
+      - name: Compare with the archived outputs (tools/compare_outputs.py)
+        run: python3 -I -O tools/compare_outputs.py . "$RUNNER_TEMP/out"
+      - name: Negative controls (each sabotaged script must exit nonzero under -O; the comparator must reject a changed value)
+        run: |
+          set -e
+          D="$RUNNER_TEMP/neg"; mkdir -p "$D"; cp *.py *.txt "$D/"; cp -R tools "$D/"; cd "$D"
+          sed 's/critical_lin, 0)/critical_lin, 1)/' verify.py > neg_verify.py
+          sed 's/(wp \/ wm - (1 - d) \/ (1 + d))/(wp \/ wm - (1 + d) \/ (1 + d))/' verify_extensions.py > neg_verify_extensions.py
+          sed 's/!= (Fraction(1), Fraction(1, 35))/!= (Fraction(1), Fraction(2, 35))/' verify_band_test.py > neg_verify_band_test.py
+          for f in verify verify_extensions verify_band_test; do
+            ! cmp -s $f.py neg_$f.py
+            if python3 -I -O neg_$f.py > neg_$f.out 2>&1; then echo "neg_$f accepted a sabotaged identity"; exit 1; fi
+            echo "neg_$f: sabotage rejected"
+          done
+          mkdir bad; cp certificate.txt extensions-certificate.txt operator-grid-certificate.txt band-test-certificate.txt quadrature-output.txt bad/
+          sed 's/n = m = 732 published/n = m = 733 published/' extensions-certificate.txt > bad/extensions-certificate.txt
+          ! cmp -s extensions-certificate.txt bad/extensions-certificate.txt
+          if python3 -I -O tools/compare_outputs.py . bad; then echo "comparator accepted a changed value"; exit 1; fi
+          echo "negative controls fired"
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"

@@ -1,0 +1,129 @@
+\section{Designs with many precision levels}\label{sec:many-designs}
+This section shows that a discrete set of precisions can replace the open interval in Andrews and Kasy's Proposition~3, for arbitrary effect laws and arbitrary selection, and gives an independent proof of their conclusion.
+
+Suppose the latent effects have an arbitrary probability law $F$ on $\mathbb R$.
+A study with precision $a=1/\sigma$ then has unselected $Z$-density
+\[
+ h_a^F(z)=\int\varphi(z-a\theta)\,dF(\theta),
+ \qquad \varphi(x)=(2\pi)^{-1/2}e^{-x^2/2}.
+\]
+The design is independent of the latent effect. Each study with result $z$
+is published with the same measurable probability $w(z)\in[0,1]$, and
+publication has positive probability. The experiment supplies the joint
+population law of the precision and result among published studies. Let
+$D\subset(0,\infty)$ denote the support of that precision distribution,
+relative to $(0,\infty)$. No moment condition on $F$ is needed.
+
+\begin{theorem}[Identification from discrete precision designs]\label{th:infinite}
+The published law determines $F$ and determines $w$ almost everywhere up to a
+positive constant if at least one of the following holds.
+\begin{enumerate}
+\item Distinct precisions in $D$ approach a finite limit in $[0,\infty)$.
+\item $D$ contains a sequence of distinct precisions $a_j\to\infty$ such that
+$\sum_j a_j^{-2}=\infty$.
+\end{enumerate}
+For example, if $\sigma=c/\sqrt n$ with $c>0$, positive sampling probabilities at
+every integer $n\ge n_0$ suffice. More generally the supported sample sizes
+$\mathcal N$ suffice whenever $\sum_{n\in\mathcal N}1/n=\infty$.
+\end{theorem}
+
+\medskip
+At precision zero the sampling noise has the standard normal law for every
+effect distribution. The proof recovers that common reference point from the
+published laws at the available precisions. An open interval of precisions,
+as in Andrews and Kasy's Proposition~3, is one way to do so. An integer
+sample-size design supplies a different source of information: its squared
+precisions form a sequence on which a bounded analytic function cannot have
+zeros unless it vanishes identically. We give the details because the
+normalisation within each published design hides the reference point.
+
+\begin{proof}
+\textit{Remove the publication probabilities.}
+Suppose $(F,w)$ and $(G,v)$ give the same published law, allowing different
+latent design frequencies. Since $h_a^F$ and $h_a^G$ are positive on the real
+line, $w$ and $v$ are positive on the same measurable set $E$ up to null
+sets, and $E$ has positive Lebesgue measure. The conditional published laws
+agree for almost every $a$ under their common design marginal. Fix one such
+precision $b$. Comparing the conditional densities at $a$ and $b$ shows that
+for every other such $a$ the expression
+\[
+ \frac{h_a^F(z)h_b^G(z)}{h_a^G(z)h_b^F(z)}
+\]
+equals a constant for almost every $z\in E$. The constant can depend on $a,b$.
+For real $a>0$, $h_a^F$ is entire in $z$: on compact sets
+$|\varphi(z-a\theta)|\le (2\pi)^{-1/2}\exp((\operatorname{Im}z)^2/2)$.
+After cross-multiplication, the identity theorem therefore gives the same
+equality for all real $z$. In particular we can evaluate it at $z=0$, even
+when $w$ vanishes there. Put $s=a^2$ and define
+\begin{align*}
+ \Psi(s,z)={}&h_{\sqrt{s}}^F(z)h_b^G(z)h_{\sqrt{s}}^G(0)h_b^F(0)\\
+           &-h_{\sqrt{s}}^G(z)h_b^F(z)h_{\sqrt{s}}^F(0)h_b^G(0).
+\end{align*}
+Then $\Psi(a^2,z)=0$ for every real $z$ and every $a$ in a set of full
+published-design measure. That set is dense in $D$. Dominated convergence in
+the normal kernel gives continuity in real $a$ at every fixed $z$, so the
+identity holds throughout $D$.
+
+\textit{Extend to missing precisions.}
+For fixed real $z$, $h_{\sqrt{s}}^F(z)$ is holomorphic on
+$\operatorname{Re}s>0$, using the square root positive on $(0,\infty)$.
+Indeed, locally the exponent $-s\theta^2/2+z\sqrt{s}\theta-z^2/2$ has real
+part bounded above uniformly in $\theta$ by a negative quadratic plus a
+linear term and a constant. If an accumulation point has positive finite
+precision, the identity theorem thus gives $\Psi(s,z)=0$ for all real $s>0$.
+
+For the unbounded sequence in the second condition, fix $u\in\mathbb R$
+and follow the point $z=u/\sqrt{s}$. For any $\delta>0$ the function
+$\Psi(s,u/\sqrt{s})$ is bounded and holomorphic on $\operatorname{Re}s>\delta$.
+For the factors with varying precision, this follows from
+\[
+ h_{\sqrt{s}}^F(u/\sqrt{s})
+ =\varphi(u/\sqrt{s})\int e^{u\theta-s\theta^2/2}\,dF(\theta).
+\]
+The modulus of the integrand is bounded above by $e^{u^2/(2\delta)}$ and
+$|\varphi(u/\sqrt{s})|\le(2\pi)^{-1/2}$ there. For the
+fixed-precision factors $h_b^F,h_b^G$ the argument stays in the compact
+disk $|z|\le |u|/\sqrt\delta$.
+
+A nonzero bounded holomorphic function on this half-plane cannot vanish at
+real $s_j\to\infty$ with $\sum_j 1/s_j=\infty$.
+Indeed $\zeta=(s-\delta-1)/(s-\delta+1)$ maps the half-plane to the unit
+disk. For any nonzero bounded holomorphic function on the disk, its zeros
+$\zeta_j$ satisfy $\sum_j(1-|\zeta_j|)<\infty$ (the Blaschke condition).
+To see the needed direction, remove any zero at the origin. Dividing by the
+finite product of disk factors $(\zeta-\zeta_j)/(1-\overline{\zeta_j}\zeta)$
+leaves the supremum norm no larger, by the maximum principle on circles
+approaching the boundary. Evaluation at zero bounds
+$\prod_{j\le m}|\zeta_j|$ below by a positive constant uniformly in $m$.
+Now use $1-x\le-\log x$. For real $s_j$ sufficiently large,
+$1-|\zeta_j|=2/(s_j-\delta+1)$, as required. This is the same classical
+uniqueness principle that underlies discrete Laplace-transform results
+such as those of Lin and Dou (2021).
+
+Apply the condition with $s_j=a_j^2$. For every $u$ we obtain
+$\Psi(s,u/\sqrt{s})=0$ on the positive real axis above $\delta$.
+Since $\delta>0$ and $u\in\mathbb R$ were arbitrary, $\Psi(s,z)=0$ for all
+real $s>0$ and $z$.
+
+\textit{Identify the effects and selection.}
+In the positive-accumulation and unbounded cases we can now let $s\downarrow0$.
+If the supported precisions themselves approach zero, simply take this limit
+along the supported sequence in the original identity.
+For fixed real $z$, $h_{\sqrt{s}}^F(z)\to\varphi(z)$ by bounded
+convergence, and the same holds for $G$. Substituting into $\Psi(s,z)$ and
+cancelling $\varphi(z)\varphi(0)$ gives
+$h_b^G(z)h_b^F(0)=h_b^F(z)h_b^G(0)$ for all real $z$.
+Both densities integrate to one, so they agree. Their characteristic
+functions are $e^{-t^2/2}\widehat F(bt)$ and
+$e^{-t^2/2}\widehat G(bt)$. Since $b>0$, uniqueness of characteristic
+functions implies $F=G$. The common published conditional density at $b$,
+divided by the now-known positive $h_b^F$, recovers $w$ up to scale.
+\end{proof}
+
+\noindent\textit{What the design condition settles.}
+If $n$ takes all sufficiently large integer values, then
+$a_n^{-2}=c^2/n$ and the harmonic series diverges. If $n$ takes only the
+values $2^j$, the sum is finite. The theorem leaves the latter design open.
+These are statements about identification from the population law. They
+supply neither an estimation rate nor a guarantee about the information
+in a finite meta-analysis.

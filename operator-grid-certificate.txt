@@ -1,0 +1,1 @@
+PASS: both signed composition gaps matched exactly in 1176 rational cases.

@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "What two study precisions can reveal about publication bias"
+abstract: "Unrefereed research candidate. A sharp heterogeneity threshold, tail conditions and an exact test. Published studies are a selected sample: a result is more likely to appear in print when it is statistically significant. Andrews and Kasy (2019) showed that published estimates identify both the distribution of true effects and the publication rule when study standard errors vary over an interval. The intuition compares precise and imprecise studies at the same z-statistic, where the publication probability cancels. That comparison is often explained with just two standard errors. How much do a few precision levels identify, and what extra assumption makes them enough? (1) Two standard errors s < t identify the effect law whenever every candidate law has E exp(Theta^2/(2st)) finite; for sub-Gaussian effects, a variance proxy below st. The coefficient 1/(2st) is sharp: beyond it one registry (published results, unpublished counts and design frequencies) is compatible with means of both signs under smooth rules increasing in the signed z-statistic. (2) A known ratio of the tail publication probabilities, as under symmetric selection nondecreasing in |z|, gives identification with arbitrary tails; selection merely increasing in |z| on each side does not. (3) For Gaussian effects two standard errors leave the exact duality (m, v) <-> (-st m/v, s^2 t^2/v); three certify a Gaussian law against every alternative; step selection identifies from one standard error; discrete designs such as standard errors proportional to n^(-1/2) identify arbitrary laws. (4) Two precision bands have equal published z-distributions if and only if every effect is zero, giving an exact permutation Kolmogorov-Smirnov test with a power bound; no test has uniform power over all selection rules. Example: effect laws with means -0.691, 0 and 0.691 give identical published results at standard errors 1 and 2. Scope: the maintained Andrews-Kasy model (known standard errors, Gaussian sampling error, effects independent of precision, one publication rule for all designs). How often meta-analyses have few standard-error levels is not measured; no empirical re-analysis; no power comparison with Egger or PET tests. Unrefereed candidate."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-03"
+doi: "10.5281/zenodo.24786476"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24786476"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.24786475"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/two-precision-publication-bias"
+url: "https://evidencepress.org/releases/two-precision-publication-bias/"
+license: CC0-1.0
+keywords:
+  - publication bias
+  - selection models
+  - meta-analysis
+  - identification
+  - permutation test
+preferred-citation:
+  type: article
+  title: "What two study precisions can reveal about publication bias"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.24786476"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

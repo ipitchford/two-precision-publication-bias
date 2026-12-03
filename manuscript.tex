@@ -1,0 +1,360 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,array,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal!65!black,urlcolor=teal!65!black,citecolor=teal!65!black]{hyperref}
+\definecolor{ink}{HTML}{233844}
+\definecolor{accent}{HTML}{006D68}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathcal N}\newcommand{\dd}{\,\mathrm d}
+\hypersetup{pdftitle={What two study precisions can reveal about publication bias},pdfauthor={Anonymous},pdfsubject={Identification under selective publication with few standard-error levels}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\begin{document}
+\begin{center}
+{\small\color{accent}\sffamily RESEARCH CANDIDATE \quad|\quad DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} What two study precisions can reveal\\[2pt] about publication bias}\\[9pt]
+{\normalsize A sharp heterogeneity threshold, tail conditions and an exact test}\\[8pt]
+{\normalsize Anonymous}\\[3pt]
+{\small DOI \href{https://doi.org/10.5281/zenodo.24786476}{10.5281/zenodo.24786476}}
+\end{center}
+
+\begin{abstract}
+\noindent Andrews and Kasy (2019) proved that published estimates identify both the distribution of true effects and the publication rule when study standard errors vary over an interval. This paper asks what remains identified when studies come in only a few precision levels. It keeps their model: known Gaussian sampling error, true effects independent of precision, and an unknown probability of publication that depends on the signed $z$-statistic. With two standard errors $s<t$, the published results identify the effect distribution whenever every candidate effect law satisfies $\E\exp\{\Theta^2/(2st)\}<\infty$; for sub-Gaussian effects this means a heterogeneity variance proxy below $st$. The coefficient $1/(2st)$ cannot be lowered. For any smaller coefficient there are effect laws with means of opposite sign that produce the same published results, the same numbers of unpublished studies and the same design frequencies, under smooth publication rules that increase strictly with the signed $z$-statistic. Two designs identify effects with arbitrary tails if the ratio of the limiting publication probabilities in the two tails is known, as it is under symmetric selection that does not decrease with $|z|$. Selection that merely increases with $|z|$ on each side of zero is not enough. Three standard errors certify a Gaussian effect law against every alternative, and suitable discrete designs, including standard errors proportional to $n^{-1/2}$ for all large sample sizes $n$, identify arbitrary effect laws. Finally, the published $z$-distributions in two precision bands coincide exactly when every true effect is zero. This yields an exact permutation test with an explicit power guarantee. The results show that, with two standard errors and an unrestricted publication rule, the density ratio used in a recent illustration does not by itself pin down the effect distribution, and they narrow a remark in the 2019 supplement. No published estimate changes.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\paragraph{The problem.} Meta-analysts often suspect that what reaches print is a selected sample: a study is more likely to be published when its result is statistically significant or points in the expected direction. Selection of this kind biases naive averages of published estimates. Andrews and Kasy (2019) gave the modern nonparametric treatment. A study draws a true effect $\Theta$ from a distribution $F$, reports an estimate with known standard error $\sigma$ and Gaussian error, and is published with an unknown probability $w(Z)$ that depends on its $z$-statistic $Z$. Their Proposition~3 shows that the population of published estimates and standard errors identifies $F$ and $w$ (up to scale) when the standard errors fill an open interval and are independent of the true effects. The intuition is a comparison across precisions. At any fixed value of $Z$, the same publication probability applies to precise and imprecise studies, so it cancels from the ratio of their published densities. That ratio therefore carries information about $F$ alone.
+
+\paragraph{Why few precision levels matter.} The comparison is often explained, and sometimes drawn, with just two standard errors. Ganong, Garg and Kasy (2026, \S5.1.2) illustrate it with standard errors 1 and 2 and Gaussian effects. They write the ratio of the two published densities as a ratio of unselected densities times a constant, and summarise Andrews and Kasy's result as showing that the distribution of effects ``is uniquely pinned down'' by that ratio. Their Appendix~F compares $z$-statistic densities above and below the median standard error as a visual diagnostic. In the supplement to the 2019 paper (second remark after the proof of Proposition~3), Andrews and Kasy note that with Gaussian effects one derivative of the log density with respect to precision, evaluated at different values of $z$, pins down the mean and variance. Chabé-Ferret (n.d., chapter on meta-analysis and publication bias) remarked that this step still needs a uniqueness argument. These passages raise a precise question that the interval theorem does not answer: \emph{how much does a comparison between a few precision levels identify, and what extra assumption makes it enough?}
+
+\paragraph{What is new.} The answer is a map from assumptions to the number of designs needed (Table~\ref{tab:map}). The main results are as follows.
+\begin{itemize}\itemsep1pt
+\item \emph{A sharp heterogeneity threshold for two designs} (Theorem~\ref{th:light}, Corollary~\ref{cor:subg}). Two exact standard errors $s<t$ identify the effect law and the relative publication rule whenever all candidate laws satisfy $\E e^{\Theta^2/(2st)}<\infty$. Every smaller coefficient in the exponent fails. For sub-Gaussian effects the threshold reads: variance proxy below $st$.
+\item \emph{The matching construction} (Theorem~\ref{th:skew}). Beyond the threshold, one population of registry records (published results, unpublished counts and design frequencies) is compatible with a whole interval of mean effects of both signs, under smooth publication rules strictly increasing in the signed result.
+\item \emph{Identification from the tails} (Propositions~\ref{prop:tails} and~\ref{prop:asym}). If the ratio of the publication probabilities far out in the two tails is known, two designs identify effect laws with arbitrary tails. Symmetric selection that does not decrease with $|Z|$ is the leading case. Asymmetric selection that increases with $|Z|$ on each side does not suffice.
+\item \emph{Gaussian effects and the published illustrations} (Theorem~\ref{th:normal}, Proposition~\ref{prop:step}). The two-design ratio has an exact duality $(m,v)\leftrightarrow(-stm/v,\,s^2t^2/v)$. One derivative in precision has the analogous duality $(m,v)\leftrightarrow(-m/v,1/v)$. Step selection with finitely many cut-offs, as used in applied fits, identifies arbitrary effect laws from a single standard error.
+\item \emph{More designs} (Theorems~\ref{th:infinite} and~\ref{th:three-global}). Three standard errors certify a Gaussian effect law against every alternative law. A discrete set of precisions suffices for arbitrary effects when it accumulates at a finite point or grows with $\sum a_j^{-2}=\infty$. This covers $\sigma=c/\sqrt n$ at all large integers $n$.
+\item \emph{An exact test that any effect is non-zero} (Proposition~\ref{prop:bands} and Section~\ref{sec:bands}). Two precision bands have equal published $z$-distributions if and only if every true effect is zero. A permutation Kolmogorov--Smirnov test is exact, with an explicit power bound. No test is uniformly powerful over all selection rules.
+\end{itemize}
+
+\paragraph{What this does and does not change.} Andrews and Kasy's Proposition~3 assumes an interval of standard errors. Section~\ref{sec:many-designs} confirms its conclusion by an independent route and extends it to discrete designs. The toolkit's empirical fits impose step selection with known thresholds and use richer data. Under that restriction the effect law is identified even from one standard error (Proposition~\ref{prop:step}). What the present results show is narrower. With two standard errors, the density ratio \emph{alone}, without a restriction on the effect law or the selection rule, does not pin down the effect distribution. The same holds for the first-derivative remark. No estimate in either work is affected.
+
+\paragraph{Roadmap.} Section~\ref{sec:model} sets out the model, what is observed, and a lemma that converts matching density ratios into observationally equivalent models. Section~\ref{sec:two} proves the two-design threshold, and Section~\ref{sec:sign} gives the construction showing that it is sharp. Section~\ref{sec:tails} treats restrictions on the tails of the publication rule. Section~\ref{sec:gaussian} specialises to Gaussian effects and relates the results to the published illustrations. Section~\ref{sec:many-designs} treats many designs, Section~\ref{sec:bands} the test of the all-zero hypothesis, and Section~\ref{sec:finite} the finite-sample cost of weak precision variation. Section~\ref{sec:practice} states what an analyst should collect or assume. Appendix~\ref{sec:certify} proves the three-design result.
+
+\section{Model, observables and observational equivalence}\label{sec:model}
+This section fixes notation, defines the two observation schemes, and states the lemma used by every non-identification result.
+
+\paragraph{Sampling and selection.} A study draws a true effect $\Theta$ from a probability law $F$ on $\R$, independently of its design. Its standard error $\sigma>0$ is known; $a=1/\sigma$ is its \emph{precision} (inverse standard deviation throughout). The estimate before selection is $X=\Theta+\sigma E$ with $E\sim\N(0,1)$ independent of everything else, and $Z=X/\sigma=a\Theta+E$ is the signed standardised result. The study is published with probability $w(Z)$. The measurable function $0\le w\le1$ is the same for all designs and is positive on a set of positive Lebesgue measure; such a $w$ is called \emph{admissible}. Write $\varphi$ and $\Phi$ for the standard normal density and distribution function. At precision $a$ the unselected density of $Z$, the publication probability and the published density are
+\begin{equation}\label{eq:model}
+ h_a^F(z)=\int\varphi(z-a\theta)\dd F(\theta),\qquad
+ c_a=\int w(z)h_a^F(z)\dd z,\qquad
+ q_a(z)=w(z)h_a^F(z)/c_a .
+\end{equation}
+For every $F$ and $a$, $h_a^F$ is positive and extends to an entire function of $z$, because on compact sets $|\varphi(z-a\theta)|\le(2\pi)^{-1/2}e^{(\operatorname{Im}z)^2/2}$. A \emph{design} is a precision level, and the \emph{design frequencies} are the probabilities of the levels among initiated studies.
+
+\paragraph{What is observed.} The \emph{published experiment} observes the population law of $(a,Z)$ among published studies. It does not reveal how frequent each design was before publication. The \emph{registry experiment} also observes, for every initiated study, its precision and whether it was published. It therefore reveals the design frequencies and, at each precision, the unnormalised published density $wh_a^F$. A registry that records the \emph{values} of unpublished results would supply more information still; we do not consider it.
+
+A parameter is \emph{identified} if any two models that generate the same observable law have the same value of that parameter. In the published experiment, multiplying $w$ by a positive constant (keeping it a probability) has no observable effect, so $w$ can be identified at most up to scale. Densities and selection functions are identified up to null sets.
+
+\begin{table}[tbp]
+\small\centering
+\caption{What the population of published signed results identifies, by number of standard-error (SE) levels and additional assumption. All rows assume the model in~\eqref{eq:model}: Gaussian sampling error, effects independent of precision, and one selection rule $w(Z)$ for all designs.}\label{tab:map}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.11\linewidth}>{\raggedright\arraybackslash}p{.43\linewidth}>{\raggedright\arraybackslash}p{.40\linewidth}@{}}
+\toprule
+SE levels & Additional assumption & What follows\\
+\midrule
+One & Step selection with finitely many cut-offs, or selection constant and positive on a common interval & Entire effect law (Prop.~\ref{prop:step}).\\[2pt]
+One & Gaussian effects; selection with a positive limit at $+\infty$ & Mean and variance (\S\ref{sec:gaussian}).\\[2pt]
+Two & All candidate laws have $\E e^{\Theta^2/(2st)}<\infty$ (e.g.\ sub-Gaussian, proxy $<st$) & Entire effect law (Thm~\ref{th:light}, Cor.~\ref{cor:subg}).\\[2pt]
+Two & None on effects; registry counts known; selection smooth and increasing in signed $Z$ & Even the sign of the mean can fail (Thm~\ref{th:skew}).\\[2pt]
+Two & Known ratio of positive tail publication limits, e.g.\ symmetric selection nondecreasing in $|Z|$ & Entire effect law (Prop.~\ref{prop:tails}).\\[2pt]
+Two & Selection increasing in $|Z|$ on each side, tails unrestricted & Sign of the mean can fail (Prop.~\ref{prop:asym}).\\[2pt]
+Two & Gaussian effects & Up to the duality~\eqref{eq:dual}; at $v=st$ the mean is free (Thm~\ref{th:normal}).\\[2pt]
+Three & At least one compatible law is Gaussian & That law is unique among all laws (Thm~\ref{th:three-global}).\\[2pt]
+Discrete, infinite & Precisions accumulate at a finite point, or $\sum a_j^{-2}=\infty$ (e.g.\ $\sigma=c/\sqrt n$, all large $n$) & Entire effect law (Thm~\ref{th:infinite}).\\[2pt]
+Two bands & Selection does not depend on precision & Exact test that every effect is zero (Prop.~\ref{prop:bands}).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What survives taking a ratio.} At two precisions $a,b$ the ratio $q_a/q_b$ equals $(c_b/c_a)\,h_a^F/h_b^F$ wherever $w>0$, so the selection rule cancels but an unknown constant remains. The next lemma shows that this constant is the only obstacle: two effect laws whose density ratios agree up to a constant can be made indistinguishable by suitable selection rules.
+
+\begin{lemma}[Matching selectors]\label{lem:match}
+Let $F,G$ be effect laws and $a\ne b$ precisions, and put $R=h_a^F/h_a^G$. Suppose $h_b^F/h_b^G=\kappa R$ for a constant $\kappa>0$. Then the selection functions $w_F=\min(1,1/R)$ and $w_G=\min(1,R)$ satisfy $w_Fh_a^F=w_Gh_a^G$ and $w_Fh_b^F=\kappa\,w_Gh_b^G$, so the two models have the same published conditional densities at both precisions. For any published design frequencies $\rho_a,\rho_b>0$, choosing latent design frequencies proportional to $\rho_j/c_j$ in each model makes the two published laws identical. If $\kappa=1$ and the two models use the same latent design frequencies, they also have the same registry law. If instead $w_F$ is prescribed and $w_FR$ is essentially bounded, then $w_G=w_FR/\|w_FR\|_\infty$ gives the same published law.
+\end{lemma}
+\begin{proof}
+$w_Fh_a^F=\min(h_a^F,h_a^G)=w_Gh_a^G$, which is positive everywhere. At $b$, $w_Fh_b^F=\min(1,1/R)\,\kappa Rh_b^G=\kappa\min(R,1)h_b^G=\kappa w_Gh_b^G$. Equal or proportional unnormalised densities give equal normalised ones. The published frequency of design $j$ is proportional to its latent frequency times $c_j$, which the stated choice fixes at $\rho_j$. For the last claim, $w_Gh_a^G=w_Fh_a^F/\|w_FR\|_\infty$, and likewise at $b$ up to the factor $\kappa$.
+\end{proof}
+
+\section{Two designs: a sharp heterogeneity threshold}\label{sec:two}
+This section shows that two designs identify the effect law whenever the candidate laws are not too dispersed relative to the product $st$ of the two standard errors, and that the exponent cannot be improved. The idea is to couple the two noise levels through a bivariate normal law and to use a finite total mass to fix the unknown constant of Lemma~\ref{lem:match}.
+
+\begin{theorem}[Two-design identification]\label{th:light}
+Let $a>b>0$ be the two precisions, so $ab=1/(st)$. Suppose effect laws $F$ and $G$ produce the same published law, each with its own admissible selection function. If, for independent $U\sim F$ and $V\sim G$,
+\begin{equation}\label{eq:mutual}
+                         \E e^{abUV}<\infty ,
+\end{equation}
+then $F=G$ and the selection functions are proportional almost everywhere. In particular the published experiment identifies $F$ and $w$ (up to scale) within the class
+\begin{equation}\label{eq:threshold}
+                   \mathcal C_{ab/2}
+           =\{F:\ \E_F e^{ab\Theta^2/2}<\infty\}=\{F:\ \E_F e^{\Theta^2/(2st)}<\infty\}.
+\end{equation}
+The exponent is sharp in the scale of classes $\mathcal C_\gamma=\{F:\E_F e^{\gamma\Theta^2}<\infty\}$: for every $0<\gamma<ab/2$, identification fails in $\mathcal C_\gamma$, even in the registry experiment and with smooth publication rules strictly increasing in the signed result (Theorem~\ref{th:skew}).
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (couple the two noise levels).} Set $r=b/a\in(0,1)$ and let $S$ be the bivariate standard normal law of $(X_0,Y_0)$ with correlation $r$. Define
+\[
+ u_F=h_a^F/\varphi,\qquad u_G=h_a^G/\varphi,
+ \qquad Tu(y)=\E_S[u(X_0)\mid Y_0=y].
+\]
+Tilting the first coordinate of $S$ by $u_F$ gives it the law of $aU+E$. The second coordinate then has the law of $r(aU+E)+\sqrt{1-r^2}\,E'=bU+(rE+\sqrt{1-r^2}E')$, with $E'$ an independent standard normal. Hence $Tu_F=h_b^F/\varphi$, and likewise $Tu_G=h_b^G/\varphi$. By the ratio calculation of Section~\ref{sec:model}, equality of the published laws gives $h_a^Fh_b^G=C\,h_a^Gh_b^F$ almost everywhere on the publication set, for some $C>0$. Both sides are entire in $z$ and the set has positive measure, so the identity holds on the whole line:
+\[
+                      u_F\,Tu_G=C\,u_G\,Tu_F .
+\]
+
+\emph{Step 2 (use the finite mass).} Define the measure $M(\dd x,\dd y)=u_F(x)u_G(y)S(\dd x,\dd y)$. Since $u_F(x)=\E\exp(aUx-a^2U^2/2)$, and similarly for $u_G$ with $V$, Tonelli's theorem and the bivariate Gaussian moment-generating function give total mass $\E\exp(ra^2UV)=\E e^{abUV}$, finite by~\eqref{eq:mutual}. The marginal densities of $M$ are $\varphi u_F\,Tu_G$ and $\varphi u_G\,Tu_F$. By Step~1 they are proportional with constant $C$. Both have the same finite positive mass, so $C=1$.
+
+\emph{Step 3 (equal marginals force a constant ratio).} Suppose $u_F/u_G$ is not constant. It is continuous, so there is a level $k$ for which $A=\{x:u_F(x)/u_G(x)>k\}$ and its complement both have positive Lebesgue measure. Equal marginals and finite mass give $M(A\times A^c)=M(A^c\times A)$. By symmetry of $S$ this reads
+\[
+ \int_{A\times A^c}\{u_F(x)u_G(y)-u_G(x)u_F(y)\}\dd S(x,y)=0.
+\]
+On $A\times A^c$ the integrand equals $u_G(x)u_G(y)\{u_F(x)/u_G(x)-u_F(y)/u_G(y)\}>0$, and $S$ has a positive density, a contradiction. So $h_a^F\propto h_a^G$; both integrate to one, hence they are equal. Dividing characteristic functions by the non-vanishing factor $e^{-\tau^2/2}$ gives $F=G$, and~\eqref{eq:model} identifies the relative selection function. This cut argument is the symmetric case of the uniqueness of product scalings with prescribed marginals (Jamison, 1974, Theorem~3.2).
+
+\emph{Step 4 (the threshold and its sharpness).} If $F,G\in\mathcal C_{ab/2}$, then $2UV\le U^2+V^2$ and independence give~\eqref{eq:mutual}. For $0<\gamma<ab/2$ choose $st<v<1/(2\gamma)$. All effect densities in Theorem~\ref{th:skew} with this $v$ are bounded by $\tfrac32\phi_v$, where $\phi_v$ is the $\N(0,v)$ density, so they lie in $\mathcal C_\gamma$. They have the same registry law and different means.
+\end{proof}
+
+The threshold restricts the \emph{class of candidates}, not only the truth. A bounded true effect does not prevent a heavier-tailed competitor from fitting equally well (Section~\ref{sec:gaussian} gives a point mass with an exponential competitor). For effect laws with Gaussian-type tails the threshold has a direct reading in terms of heterogeneity.
+
+\begin{corollary}[Sub-Gaussian effects]\label{cor:subg}
+Call $F$ sub-Gaussian with variance proxy $\omega^2$ if $\E_Fe^{\lambda(\Theta-\E\Theta)}\le e^{\lambda^2\omega^2/2}$ for all real $\lambda$. Two designs with standard errors $s<t$ identify $F$ and $w$ (up to scale) within the class of sub-Gaussian laws with proxy $\omega^2<st$. For every $\omega^2>st$, identification fails within the class with proxy $\omega^2$, even in the registry experiment with smooth rules strictly increasing in signed $Z$.
+\end{corollary}
+\begin{proof}
+Suppose $\omega^2<st$, let $g$ be an independent standard normal and $m=\E\Theta$. For $\gamma<1/(2\omega^2)$, $\E e^{\gamma(\Theta-m)^2}=\E e^{\sqrt{2\gamma}\,g(\Theta-m)}\le\E e^{\gamma\omega^2g^2}<\infty$. Since $\Theta^2\le(1+\eta)(\Theta-m)^2+(1+1/\eta)m^2$, choosing $\eta>0$ with $(1+\eta)\omega^2<st$ puts $F$ in $\mathcal C_{1/(2st)}$, and Theorem~\ref{th:light} applies.
+
+For the converse, fix $\omega^2>st$ and take $v\in(st,\omega^2)$ in Theorem~\ref{th:skew}. Write $H(x)=2\Phi(x)-1$ and $c=kv/\sqrt{1+k^2v}$, with $k$ from~\eqref{eq:k}. Because $\E H(kU)=H(k\mu/\sqrt{1+k^2\ell})$ for $U\sim\N(\mu,\ell)$, the effect law $f_d$ of Theorem~\ref{th:skew} has moment-generating function $e^{\lambda^2v/2}\{1+dH(c\lambda)\}$, and its mean is $m_d=dc\sqrt{2/\pi}$. Using $\log(1+x)\le x$,
+\[
+ \log\E e^{\lambda(\Theta-m_d)}\le \tfrac12\lambda^2v+d\,D(c\lambda),\qquad D(x)=H(x)-\sqrt{2/\pi}\,x .
+\]
+Here $|D(x)|\le\sqrt{2/\pi}\,|x|$, because $0\le H(|x|)\le\sqrt{2/\pi}|x|$, and $|D(x)|\le\sqrt{2/\pi}\,|x|^3/6$, because $|H'''|\le\sqrt{2/\pi}$. The smaller of the two bounds is at most $x^2/\sqrt{3\pi}$. Hence $f_d$ is sub-Gaussian with proxy at most $v+2|d|c^2/\sqrt{3\pi}$. Restricting Theorem~\ref{th:skew} to $|d|\le d_0$, with $0<d_0\le1/2$ small enough that this proxy is at most $\omega^2$, gives a non-degenerate interval of means $|m|\le d_0c\sqrt{2/\pi}$ inside the class.
+\end{proof}
+
+\begin{remark}[The pairwise condition at the boundary]\label{rem:boundary}
+Both non-identification examples in this paper fall outside~\eqref{eq:mutual}, the second exactly at the critical rate. Two laws from Theorem~\ref{th:skew} are within constant factors of the $\N(0,v)$ density with $v>st$, and for independent $\N(0,v)$ variables $\E e^{abUV}$ is finite only if $abv<1$; so~\eqref{eq:mutual} fails. For the point mass at $m$ and its exponential competitor in Section~\ref{sec:gaussian}, the rate is exactly $\lambda=abm$, the value at which $\E e^{abm(m+Y)}$ first diverges. Whether~\eqref{eq:mutual} is necessary for every pair of laws is open.
+\end{remark}
+
+\section{The matching construction: one registry, both signs of the mean}\label{sec:sign}
+This section constructs the family used for sharpness. The idea is to start from symmetric Gaussian effects and move a little probability from the left tail to the right. Gaussian sampling smooths that skewness differently at each precision, but for one choice of shape both designs see exactly the same multiplicative change at every $z$. A publication rule that leans the other way then cancels it at both designs at once.
+
+\begin{theorem}[A continuum of indistinguishable means]\label{th:skew}
+Fix standard errors $s<t$ and a variance $v>st$. There is one registry law (published results, unpublished counts and design frequencies) compatible with a non-degenerate interval of mean effects containing positive, zero and negative values. Every model uses the same, freely chosen latent design frequencies. Each publication function is smooth, strictly increasing in signed $z$, takes values in $[1/24,7/8]$, and publishes one quarter of each design. Each effect density lies between $\tfrac12$ and $\tfrac32$ times the $\N(0,v)$ density.
+\end{theorem}
+\begin{proof}
+Write $\phi_v(\theta)=v^{-1/2}\varphi(\theta/\sqrt v)$ and $H(x)=2\Phi(x)-1$. Let $k>0$ solve
+\begin{equation}\label{eq:k}
+                   1+k^2v=v^2/(s^2t^2),
+\end{equation}
+which is possible because $v>st$. For $-1/2\le d\le1/2$ take the effect density
+\[
+              f_d(\theta)=\phi_v(\theta)\{1+d H(k\theta)\}.
+\]
+It integrates to one because $H$ is odd, and the factor $1+dH$ lies in $[\tfrac12,\tfrac32]$. These are mixtures of a centred normal law with a skew-normal law (Azzalini, 1985) or its reflection. Integrating by parts with $\theta\phi_v=-v\phi_v'$ gives the means
+\begin{equation}\label{eq:means}
+         m_d=d\sqrt{2/\pi}\,\frac{kv}{\sqrt{1+k^2v}} .
+\end{equation}
+
+\emph{The unselected densities.} Under the symmetric law $\phi_v$ and given $Z=z$ at precision $a$, the effect is normal with mean $vaz/(1+va^2)$ and variance $v/(1+va^2)$. If $U\sim\N(\mu,\ell)$ then $\E\Phi(kU)=\Phi(k\mu/\sqrt{1+k^2\ell})$. Averaging the perturbation over this conditional law gives
+\begin{equation}\label{eq:slope}
+ h_a^{F_d}(z)=\phi_{1+va^2}(z)\{1+dH(K(a)z)\},\qquad
+ K(a)=\frac{kva}{\sqrt{(1+va^2)(1+va^2+k^2v)}} .
+\end{equation}
+\emph{The slopes coincide at the two designs.} Dividing the squared denominator by $a^2$ leaves the varying terms $v^2a^2+(1+k^2v)/a^2$, and~\eqref{eq:k} makes this sum equal at $a=1/s$ and $a=1/t$. Call the common slope $K_*$ and put $h(z)=H(K_*z)$.
+
+\emph{The selection rule.} Take
+\begin{equation}\label{eq:select}
+                    w_d(z)=\frac{1+3h(z)/4}{4\{1+dh(z)\}} .
+\end{equation}
+Its derivative with respect to $h$ is $(3/4-d)/[4(1+dh)^2]>0$, and $h$ increases with $z$. The numerator lies in $[1/4,7/4]$ and the denominator in $[2,6]$, which gives the bounds $[1/24,7/8]$. At either design,
+\begin{equation}\label{eq:joint}
+                  w_d(z)h_a^{F_d}(z)
+              =\tfrac14\phi_{1+va^2}(z)\{1+\tfrac34H(K_*z)\},
+\end{equation}
+which does not depend on $d$ and integrates to $1/4$ by symmetry. Thus published records, unpublished counts and design frequencies agree for all $d$, while~\eqref{eq:means} ranges over an interval symmetric about zero.
+\end{proof}
+
+\paragraph{An exact instance.} Take $s=1$, $t=2$, $v=4$. Then $k^2=3/4$, $K_*^2=3/10$ and $m_d=d\sqrt{6/\pi}$, so the same registry permits every mean in $[-\sqrt{3/(2\pi)},\sqrt{3/(2\pi)}]\approx[-0.691,0.691]$. At the endpoints the effect laws are reflections of each other and have the same variance. A rule that must decide the sign of the mean from any number of such studies has equal-prior error exactly $1/2$, since its input has the same law in both cases. Figure~\ref{fig:witness} shows the construction.
+
+\paragraph{What the construction needs.} It needs between-study variance above the product of the two standard errors. When the two standard errors are of similar size, this asks only for a heterogeneity standard deviation somewhat above them. What is special about the construction is its \emph{design}: exactly two standard errors and a finely tuned selection rule, which Section~\ref{sec:tails} shows must be asymmetric between the two tails.
+
+\paragraph{High publication rates do not help.} Given any floor $0<L<1$ and magnitude $M>0$, the same two designs admit one registry law compatible with every mean in $[-M,M]$, using rules strictly increasing in signed $z$ with $w\ge L$. Let $|d|\le\epsilon<1/2$ and replace~\eqref{eq:select} by
+\[
+   w_d(z)=c_\epsilon\,\frac{1+2\epsilon h}{1+dh},\qquad c_\epsilon=\frac{1-\epsilon}{1+2\epsilon}.
+\]
+Its derivative in $h$ is positive, its maximum is at most one, and its minimum $c_\epsilon(1-2\epsilon)/(1+\epsilon)$ tends to one as $\epsilon\downarrow0$. Each design publishes the fraction $c_\epsilon$, and the unnormalised published laws again do not depend on $d$. By~\eqref{eq:k}--\eqref{eq:means} the largest mean is $\epsilon\sqrt{2v/\pi}\sqrt{1-s^2t^2/v^2}$, which grows without bound as $v$ increases. This statement lets heterogeneity grow with $M$; it gives no bound at a fixed variance.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\linewidth]{witness.pdf}
+\caption{The construction of Theorem~\ref{th:skew} at $s=1$, $t=2$, $v=4$, for $d=-1/2,0,1/2$. Left: the three effect densities, with means $-0.691$, $0$ and $0.691$. Middle: their publication rules, in the same colours. Right: the conditional published density at each standard error, which is the same for all three models. Equations~\eqref{eq:slope}--\eqref{eq:joint} establish the equality for every real $z$.}\label{fig:witness}\end{figure}
+
+\input{tails}
+
+\section{Gaussian effects and the published illustrations}\label{sec:gaussian}
+This section restricts the effects to a normal law, gives the exact ambiguity that remains with two designs, and relates it to the two-design illustration of Ganong, Garg and Kasy (2026) and to the first-derivative remark of Andrews and Kasy (2019). It ends with conditions under which one standard error suffices.
+
+Let $\Theta\sim\N(m,v)$, allowing the point mass $v=0$, and write $s<t$ for the two standard errors. On the common publication set, the logarithm of the precise-to-imprecise published density ratio $q_{1/s}/q_{1/t}$ equals $C+\beta_2z^2+\beta_1z$. The constant $C$ is observable but contains the unknown ratio of publication rates. The shape coefficients are
+\begin{equation}\label{eq:ab}
+       2\beta_2=\frac{v(t^2-s^2)}{(s^2+v)(t^2+v)},\qquad
+       \beta_1=\frac{m(t-s)(st-v)}{(s^2+v)(t^2+v)} .
+\end{equation}
+They follow by expanding the two Gaussian densities, with means $m/s,m/t$ and variances $1+v/s^2,1+v/t^2$. A polynomial known almost everywhere on a set of positive measure is determined.
+
+\begin{theorem}[Gaussian duality and a third design]\label{th:normal}
+If $v>0$ and $v\ne st$, the only Gaussian parameter pairs with the observed shape $(\beta_2,\beta_1)$ are
+\begin{equation}\label{eq:dual}
+                    (m,v),\qquad \left(-\frac{st}{v}m,\ \frac{s^2t^2}{v}\right).
+\end{equation}
+At $v=st$ the shape determines $v$ and leaves $m$ unrestricted. At $v=0$ it determines both. Each of these ambiguities is realised in the published experiment by admissible selection functions. Three distinct standard errors identify $(m,v)$, and $w$ up to scale, within the Gaussian family.
+\end{theorem}
+\begin{proof}
+Equating the quadratic coefficients at $v$ and $v'$ and cross-multiplying gives $(v-v')(s^2t^2-vv')=0$. At the reciprocal variance $v'=s^2t^2/v$ the linear coefficient per unit mean is $-v/(st)$ times the original one, which gives~\eqref{eq:dual}. At $v=st$ the linear coefficient vanishes for every mean. The quadratic coefficient vanishes only at $v=0$, and there the linear coefficient is $m(1/s-1/t)$. Lemma~\ref{lem:match} realises each matching pair. With a third standard error $u$, a second variance would need $vv'=s^2t^2=s^2u^2$, which is impossible. At least one pair of designs has a non-zero linear coefficient per unit mean, which identifies $m$. Then~\eqref{eq:model} recovers $w$ up to scale.
+\end{proof}
+
+\paragraph{The toolkit illustration.} Ganong, Garg and Kasy (2026, \S5.1.2, Figures~6--9) use standard errors $(s,t)=(1,2)$, Gaussian effects with variance one and mean 0 or 3, and a publication probability that steps from $0.5$ to $1$ at $z=1.96$. For $(m,v)=(3,1)$ the dual pair~\eqref{eq:dual} is $(-6,4)$, and both give $\beta_2=3/20$ and $\beta_1=3/10$. Keep their step rule $w$ in the first model and use
+\[
+                  \widetilde w(z)=w(z)\exp\{-3(z-9)^2/20\}
+\]
+in the second; it is a probability because the multiplier never exceeds one. At standard error one the ratio of the two unselected densities is $\sqrt{5/2}\,e^{27/2}e^{-3(z-9)^2/20}$, and at standard error two it differs only by a constant, by~\eqref{eq:ab}. By Lemma~\ref{lem:match} the two models give the same published law. For example, latent design probabilities $(1/2,1/2)$ in the first model correspond to $(5/9,4/9)$ in the second, ordered by increasing standard error. The alternative selection rule is not a step function. So, with two standard errors, the density ratio in their equation~(17) does not by itself pin down the effect distribution. Andrews and Kasy's theorem, which assumes an interval of standard errors, is not affected. The toolkit's figures and fitted models impose step selection, and under that restriction the effect law is identified even from one standard error (Proposition~\ref{prop:step} below); none of its estimates is affected. Its Appendix~F also advises keeping each study's own standard error in likelihood estimation rather than relying on the two-group picture.
+
+\paragraph{The first-derivative remark.} In the supplement to Andrews and Kasy (2019, second remark after the proof of Proposition~3, pp.~8--9), the effects are restricted to $\N(\bar\mu,\tau^2)$ and the reference standard error is normalised to one. The authors state that evaluating the resulting first-derivative equation, which contains an unknown constant, at different values of $z$ pins down $\tau^2$ and $\bar\mu$. In our notation, let $g(z)=\partial_a\log q_a(z)|_{a=1}$ on the publication set. Differentiating the Gaussian density gives
+\begin{equation}\label{eq:derivative}
+ g(z)=C+\frac{v}{(1+v)^2}z^2
+             +\frac{m(1-v)}{(1+v)^2}z ,
+\end{equation}
+where the derivative of the normalising probability contributes only to $C$. Both coefficients are invariant under $(m,v)\mapsto(-m/v,1/v)$ for $v>0$. This is the case $st=1$ of~\eqref{eq:dual}, which is why the normalisation of the reference standard error matters. At $v=1$ the linear coefficient vanishes for all means. The ambiguity persists for the actual derivative, constant included. Match $q_1$ for two candidates with the same coefficients in~\eqref{eq:derivative} by applying Lemma~\ref{lem:match} at the single precision $a=1$. Differentiating $\int q_a=1$ gives $\int gq_1=0$, which forces equal constants. Gaussian tails and bounded selectors justify the differentiation. Chabé-Ferret (n.d.) observed that this step of the remark needs a uniqueness argument, noting that for a given $z$ and variance more than one mean is compatible; he did not give an observationally equivalent pair of models. The full proof of Proposition~3 also uses the second derivative in precision, and its conclusion is unaffected. Section~\ref{sec:many-designs} gives an independent proof.
+
+\paragraph{A fixed non-zero effect can hide heterogeneity.} Section~\ref{sec:bands} shows that two designs identify a point mass at zero among all effect laws. A point mass at $m>0$ is different. It shares a published law with $\Theta=m+Y$, where $Y$ is exponential with rate $\lambda=m/(st)$. At standard error $s$, substituting $Y=sy$ in the convolution shows that the ratio of the latter unselected density to that of the point mass is
+\[
+        \lambda s\int_0^\infty \exp\{yz-y^2/2-(m/s+\lambda s)y\}\dd y.
+\]
+Since $m/s+\lambda s=m/t+\lambda t$, the ratio at $t$ differs only by the factor $t/s$, and Lemma~\ref{lem:match} supplies selectors. Reflection gives negative $m$. The point mass lies in every class~\eqref{eq:threshold}; its competitor lies in none. This is why the threshold must restrict both candidates.
+
+\paragraph{What registry counts add for Gaussian effects.} If the ratio of publication rates $c_{1/s}/c_{1/t}$ is known, the unselected ratio is observed including its intercept, whose value at $z=0$ is
+\[
+ \frac{s}{t}\sqrt{\frac{t^2+v}{s^2+v}}\,
+ \exp\!\left\{-\frac{m^2(t^2-s^2)}{2(s^2+v)(t^2+v)}\right\}.
+\]
+For the two candidates in~\eqref{eq:dual} the exponential factor agrees and the square-root factor strictly decreases in $v$, so counts resolve the duality. At $v=st$ the intercept determines $|m|$ but not its sign. For means $\pm m$ the ratio of unselected densities is $\exp\{2msz/(s^2+v)\}$ at either design, because $s/(s^2+v)=t/(t^2+v)$, and the selectors of Lemma~\ref{lem:match} equalise the unnormalised products. Theorem~\ref{th:skew} shows that outside the Gaussian family counts do not help.
+
+\paragraph{When one standard error suffices.} Two kinds of restriction on selection make a single design enough.
+\begin{proposition}[Step selection identifies from one design]\label{prop:step}
+Suppose every candidate selection function is piecewise constant with finitely many jumps; the cut-offs need not be known. Then the published law at a single precision $a$ identifies $F$, and $w$ up to scale. The same holds if every candidate selection function is constant and positive on one common open interval.
+\end{proposition}
+\begin{proof}
+Let $(F,w_F)$ and $(G,w_G)$ give the same published density at $a$. Choose an open interval on which $w_F$ is a positive constant. Since $w_Fh_a^F\propto w_Gh_a^G$ and $h_a^G>0$, $w_G$ is positive almost everywhere there; shrinking the interval to avoid the finitely many jumps of $w_G$ makes $w_G$ constant there too. Hence $h_a^F\propto h_a^G$ on an interval. Both are entire, so the proportionality holds everywhere, and normalisation gives equality. Gaussian deconvolution gives $F=G$, and~\eqref{eq:model} gives $w$ up to scale. The second claim follows in the same way.
+\end{proof}
+Andrews and Kasy (2019, \S IV.C, p.~2788) recover the relative heights of a step function with known cut-offs from the jumps of the published density. Proposition~\ref{prop:step} adds that the whole effect law follows from one design. A related flat-selection result for absolute $z$-statistics is Chen et al.\ (2025, Proposition~2). For Gaussian effects a weaker condition suffices. If every candidate selector has a finite positive limit at $+\infty$, the log ratio of two candidate unselected Gaussian densities has a finite limit there, so its linear and quadratic coefficients vanish. Every non-zero nondecreasing selector qualifies. Consequently every two-design Gaussian ambiguity in Theorem~\ref{th:normal} needs a selector that tends to zero in at least one tail, as $\widetilde w$ does.
+
+\input{designs}
+
+\input{bands}
+
+\section{What identification costs in finite samples}\label{sec:finite}
+This section asks how much data it takes to separate the models of Theorem~\ref{th:skew} once a design outside the original pair is available. A design can identify a model in the population while carrying very little information per study.
+
+\paragraph{Rare extra designs.} Suppose each of $N$ independent initiated studies has probability $\eta$ of using a design outside the original pair. Conditional on seeing no such study, the data have the same law under the two endpoint models. Every sign decision therefore has equal-prior error at least $(1-\eta)^N/2$, even if all unpublished counts are known.
+
+\paragraph{Precisions close to the original pair.} Keep the effect laws of Theorem~\ref{th:skew} and the selection function~\eqref{eq:select}, with its slope fixed at $K_*$, but allow arbitrary positive precisions. Write $P_d$ for the law of one registry observation, including its precision, and $P_0$ for the symmetric model with the same design law. Define
+\[
+ \kappa(a)=\frac{|d|}{1-|d|}\sqrt{\frac{2}{\pi\mathrm e}}\,
+               \left|\log\frac{K(a)}{K_*}\right|,
+ \qquad \bar B=\tfrac13\E_a\, \kappa(a)^2,
+\]
+where $\mathrm e$ is Euler's number. If $\bar B<\infty$, then
+\begin{equation}\label{eq:chisq}
+ \chi^2(P_d\,\|\,P_0)\le \bar B,\qquad
+ \|P_d^{\otimes N}-P_0^{\otimes N}\|_{\mathrm{TV}}
+       \le \min\{1,\tfrac12\sqrt{(1+\bar B)^N-1}\}.
+\end{equation}
+Here $\chi^2(P\|Q)=\int(\dd P/\dd Q-1)^2\dd Q$, and total variation is the largest difference in the probability of an event.
+
+\emph{Proof.} At precision $a$ the ratio of the two unnormalised published densities differs from one by $d[H(K(a)z)-H(K_*z)]/\{1+dH(K_*z)\}$. Its absolute value is at most $\kappa(a)$, because $|\partial_{\log K}H(Kz)|=2|Kz|\varphi(Kz)\le\sqrt{2/(\pi\mathrm e)}$. Under $P_0$ the published subdensity has mass $1/4$ at every precision, by oddness, so its contribution to the conditional $\chi^2$ is at most $\kappa(a)^2/4$. The unpublished atom of mass $3/4$ changes by at most $\kappa(a)/4$, contributing at most $\kappa(a)^2/12$. Integrating over $a$ gives the first bound. For independent observations the second moment of the likelihood ratio multiplies, and Cauchy--Schwarz gives the total-variation bound. $\square$
+
+\paragraph{A numerical reading.} In the exact instance ($s=1$, $t=2$, $v=4$), compare the model with $d=1/2$ (mean $0.691$) with the symmetric model (mean zero). A third design with standard error 3 has $K^2=27/130$ against $K_*^2=3/10$, so $\bar B\approx0.0026$ per study. Even if every study used that third design, the bound~\eqref{eq:chisq} keeps the total variation between these two models below $1/2$ for fewer than 263 studies. For the endpoints $\pm0.691$ the triangle inequality doubles the bound. The bound is conservative; the point is the order of magnitude. In the other direction, take designs spread over intervals that shrink towards the two original precisions fast enough that $N\E_a|\log(K(a)/K_*)|^2\to0$. Each such design contains an interval of precisions and so identifies the model in the population (Theorem~\ref{th:infinite}), yet these two distinct means become asymptotically indistinguishable.
+
+\section{What an analyst can conclude}\label{sec:practice}
+This section translates the results into what an analyst should collect or assume. All of them rest on the maintained model: known standard errors, Gaussian sampling error, signed results, effects independent of precision and one publication rule for all designs. Chen (2026) argues that independence of precision and effects is often questionable and develops empirical Bayes methods that relax it; the present results do not cover that case.
+
+\paragraph{How common are few precision levels?} We have not measured how often meta-analyses contain only a few distinct standard errors, and we have not re-estimated any empirical meta-analysis. Estimated standard errors usually differ from study to study, and exact repetitions arise mainly when sample sizes are fixed by a protocol. The two-design results matter in a different way. When an analyst reasons from two groups of studies, as in a median split or a two-standard-error illustration, the two-point constructions show that having two groups gives no general guarantee of identification. (We have not established the exact threshold for groups with internal variation in precision.) Identifying power has to come from variation in precision within the groups, from a restriction on selection, or from a restriction on the effects.
+
+\paragraph{What to collect or assume.}
+\begin{itemize}\itemsep1pt
+\item Keep each study's own standard error. Variation within groups is what Theorems~\ref{th:infinite} and~\ref{th:three-global} and the interval theorem of Andrews and Kasy exploit; a two-band summary discards it.
+\item If selection can be taken to depend on the two-sided $p$-value only, and not to fall as results become more significant, two precision levels identify any effect law (Proposition~\ref{prop:tails}). If positive and negative significant results may be treated differently, the ratio of their limiting publication rates must be assumed (Proposition~\ref{prop:asym}).
+\item Step selection with finitely many cut-offs, the specification used in most applied fits, identifies the effect law from one precision (Proposition~\ref{prop:step}).
+\item With Gaussian effects, a heterogeneity bound $\tau^2<st$ identifies from two levels (Corollary~\ref{cor:subg}). Three levels identify without it, and also certify a Gaussian fit against every non-Gaussian alternative (Theorem~\ref{th:three-global}).
+\item Counts of unpublished studies alone do not restore identification (Theorem~\ref{th:skew}). Observing the \emph{values} of some unpublished results is a different and stronger source of information.
+\item To ask only whether any effect is non-zero, compare published $z$-distributions across precision bands (Section~\ref{sec:bands}). Precision-dependent selection also produces a difference, and a non-rejection is weak evidence when studies were sized so that $a\Theta$ is similar across designs. We have not compared the power of this test with regression-based tests such as Egger's or Stanley's.
+\end{itemize}
+
+\paragraph{Open questions.} Whether every triple of standard errors distinguishes two arbitrary non-Gaussian effect laws, whether sparse designs such as $n=2^j$ fail, and whether the pairwise condition~\eqref{eq:mutual} is necessary are not settled here. Rates of estimation under the identifying restrictions are also open.
+
+\paragraph{Relation to missing-data and selection models.} A fully observed design plays the role of a \emph{shadow variable} or instrument: given the signed result, the design carries no further information about publication. D'Haultfoeuille (2010) and Miao et al.\ (2024, Condition~1 and Theorem~1) identify such models through completeness conditions. With two designs, completeness for arbitrary functions of a continuous result is unavailable; Miao and Tchetgen Tchetgen (2016, p.~476) note that a binary shadow variable does not identify the full data law with a continuous outcome in their model. Miao, Ding and Geng (2016) obtain identification for normal outcomes under restrictions on the response link. Here the Gaussian sampling equation ties both outcome densities to one latent law, and Theorems~\ref{th:light} and~\ref{th:skew} show exactly what this extra structure buys, including the critical coefficient. Among selection models for meta-analysis, Iyengar and Greenhouse (1988), Hedges (1992) and Vevea and Hedges (1995) fit parametric or step weight functions, often of the one- or two-sided $p$-value, and Rufibach (2011) estimates a monotone weight function. Propositions~\ref{prop:tails} and~\ref{prop:step} explain why such restrictions identify. The uniqueness of positive product scalings, skew-normal conditioning and the zero sets of bounded analytic functions are established mathematics; the contribution lies in combining them for this observation model.
+
+\section*{Data, code and authorship}
+{\sloppy The accompanying archive contains SymPy checks of the closed-form identities (\texttt{verify.py}, \texttt{verify\_extensions.py}), an exact rational check of the three-design composition gaps (\texttt{verify\_operator\_grid.py}), the exact permutation test with an exhaustive check (\texttt{band\_test.py}, \texttt{verify\_band\_test.py}), and an independent quadrature check (\texttt{quadrature.py}). These checks confirm identities and examples; the general theorems rest on the proofs given here. The author is anonymous. The research, proofs and text were prepared with substantial assistance from AI systems and checked by AI-assisted internal review and an AI adversarial proof audit. The paper has not been peer reviewed.\par}
+
+\appendix
+\input{three}
+
+\section*{References}
+\small
+\noindent Andrews, I., \& Kasy, M. (2019). Identification of and correction for publication bias. \emph{American Economic Review, 109}(8), 2766--2794. \url{https://doi.org/10.1257/aer.20180310}. Online supplement: \url{https://www.aeaweb.org/content/file?id=10286}
+
+\noindent Azzalini, A. (1985). A class of distributions which includes the normal ones. \emph{Scandinavian Journal of Statistics, 12}(2), 171--178. \url{https://www.jstor.org/stable/4615982}
+
+\noindent Card, D., \& Krueger, A. B. (1995). Time-series minimum-wage studies: A meta-analysis. \emph{American Economic Review, 85}(2), 238--243. Author-hosted text: \url{https://eml.berkeley.edu/~card/papers/time\%20minwage.pdf}
+
+\noindent Chabé-Ferret, S. (n.d.). Meta-analysis and publication bias. In \emph{Statistical tools for causal inference} (online book). Accessed 3 December 2026. \url{https://chabefer.github.io/STCI/meta.html}
+
+\noindent Chen, H., Guan, J., van Zwet, E., \& Ignatiadis, N. (2025). \emph{Empirical Bayes learning from selectively reported confidence intervals} [Preprint]. \url{https://arxiv.org/abs/2512.13622}
+
+\noindent Chen, J. (2026). Empirical Bayes when estimation precision predicts parameters. \emph{Econometrica, 94}(2), 305--340. \url{https://doi.org/10.3982/ECTA22935}
+
+\noindent Deny, J. (1960). Sur l'équation de convolution $\mu=\mu\star\sigma$. \emph{Séminaire Brelot--Choquet--Deny, 4}, Exposé 5. \url{https://www.numdam.org/item/SBCD_1959-1960__4__A5_0/}
+
+\noindent d'Haultfoeuille, X. (2010). A new instrumental method for dealing with endogenous selection. \emph{Journal of Econometrics, 154}(1), 1--15. \url{https://doi.org/10.1016/j.jeconom.2009.06.005}
+
+\noindent Egger, M., Davey Smith, G., Schneider, M., \& Minder, C. (1997). Bias in meta-analysis detected by a simple, graphical test. \emph{BMJ, 315}(7109), 629--634. \url{https://doi.org/10.1136/bmj.315.7109.629}
+
+\noindent Ganong, P., Garg, A., \& Kasy, M. (2026). \emph{Literature review and evidence aggregation: A toolkit for applied micro} (NBER Working Paper No.~35403; IZA Discussion Paper No.~18758). \url{https://doi.org/10.3386/w35403}
+
+\noindent Hedges, L. V. (1992). Modeling publication selection effects in meta-analysis. \emph{Statistical Science, 7}(2), 246--255. \url{https://doi.org/10.1214/ss/1177011364}
+
+\noindent Iyengar, S., \& Greenhouse, J. B. (1988). Selection models and the file drawer problem. \emph{Statistical Science, 3}(1), 109--117. \url{https://doi.org/10.1214/ss/1177013012}
+
+\noindent Jamison, B. (1974). Reciprocal processes. \emph{Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete, 30}, 65--86. \url{https://doi.org/10.1007/BF00532864}
+
+\noindent Lin, G. D., \& Dou, X. (2021). An identity for two integral transforms applied to the uniqueness of a distribution via its Laplace--Stieltjes transform. \emph{Statistics, 55}(2), 367--385. \url{https://doi.org/10.1080/02331888.2021.1893728}
+
+\noindent Massart, P. (1990). The tight constant in the Dvoretzky--Kiefer--Wolfowitz inequality. \emph{Annals of Probability, 18}(3), 1269--1283. \url{https://doi.org/10.1214/aop/1176990746}
+
+\noindent Miao, W., Ding, P., \& Geng, Z. (2016). Identifiability of normal and normal mixture models with nonignorable missing data. \emph{Journal of the American Statistical Association, 111}(516), 1673--1683. \url{https://doi.org/10.1080/01621459.2015.1105808}
+
+\noindent Miao, W., Liu, L., Li, Y., Tchetgen Tchetgen, E. J., \& Geng, Z. (2024). Identification and semiparametric efficiency theory of nonignorable missing data with a shadow variable. \emph{ACM/IMS Journal of Data Science, 1}(2), Article 5. \url{https://doi.org/10.1145/3592389}
+
+\noindent Miao, W., \& Tchetgen Tchetgen, E. J. (2016). On varieties of doubly robust estimators under missingness not at random with a shadow variable. \emph{Biometrika, 103}(2), 475--482. \url{https://doi.org/10.1093/biomet/asw016}
+
+\noindent Rufibach, K. (2011). Selection models with monotone weight functions in meta analysis. \emph{Biometrical Journal, 53}(4), 689--704. \url{https://doi.org/10.1002/bimj.201000240}
+
+\noindent Stanley, T. D. (2005). Beyond publication bias. \emph{Journal of Economic Surveys, 19}(3), 309--345. \url{https://doi.org/10.1111/j.0950-0804.2005.00250.x}
+
+\noindent Stanley, T. D. (2008). Meta-regression methods for detecting and estimating empirical effects in the presence of publication selection. \emph{Oxford Bulletin of Economics and Statistics, 70}(1), 103--127. \url{https://doi.org/10.1111/j.1468-0084.2007.00487.x}
+
+\noindent Vevea, J. L., \& Hedges, L. V. (1995). A general linear model for estimating effect size in the presence of publication bias. \emph{Psychometrika, 60}(3), 419--435. \url{https://doi.org/10.1007/BF02294384}
+
+\end{document}

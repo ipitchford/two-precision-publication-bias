@@ -1,0 +1,29 @@
+PASS  reciprocal variances, identical quadratic contrast
+PASS  transformed means, identical linear contrast
+PASS  variance branches exhaust the possibilities
+PASS  critical variance erases the mean in the slope
+PASS  critical opposite-mean log-density tilt at s=a
+PASS  critical opposite-mean log-density tilt at s=b
+PASS  s=1,2; mu=3, v=1; quadratic coefficient
+PASS  s=1,2; mu=3, v=1; linear coefficient
+PASS  s=1,2; mu=-6, v=4; quadratic coefficient
+PASS  s=1,2; mu=-6, v=4; linear coefficient
+PASS  normal selector at s=1: exact exponent after completing the square
+PASS  normal selector at s=2: exact exponent after completing the square
+PASS  ratio of density constants across designs
+PASS  adjusted design frequencies sum to one
+PASS  published design odds match with (1/2,1/2) versus (5/9,4/9)
+PASS  variance gap between Gaussian operator compositions
+PASS  drift gap between Gaussian operator compositions
+PASS  standardised probit slopes agree if v > ab
+PASS  skew example: slope^2 at s=1
+PASS  skew example: slope^2 at s=2
+PASS  third precision check: slope^2 at s=3
+PASS  unnormalised published density is identical for every d
+PASS  antisymmetry gives published mass 1/4 at each standard error
+PASS  each latent density has mass one by antisymmetry
+PASS  strictly increasing rule: 4(1+dh)^2 dp/dh = 3/4-d
+PASS  global lower bound on the publication rates
+PASS  global upper bound on the publication rates
+PASS  mean of the perturbed latent law is d * sqrt(6/pi)
+All checks passed. No floating-point arithmetic or simulation was used.

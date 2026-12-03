@@ -1,0 +1,149 @@
+{
+ "title": "What two study precisions can reveal about publication bias",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> A sharp heterogeneity threshold, tail conditions and an exact test.</p><p><strong>Context.</strong> Published studies are a selected sample: a result is more likely to appear in print when it is statistically significant. Andrews and Kasy (2019) showed that published estimates identify both the distribution of true effects and the publication rule when study standard errors vary over an interval. The intuition compares precise and imprecise studies at the same z-statistic, where the publication probability cancels. That comparison is often explained with just two standard errors. How much do a few precision levels identify, and what extra assumption makes them enough?</p><p><strong>Results.</strong> (1) Two standard errors s < t identify the effect law whenever every candidate law has E exp(Theta^2/(2st)) finite; for sub-Gaussian effects, a variance proxy below st. The coefficient 1/(2st) is sharp: beyond it one registry (published results, unpublished counts and design frequencies) is compatible with means of both signs under smooth rules increasing in the signed z-statistic. (2) A known ratio of the tail publication probabilities, as under symmetric selection nondecreasing in |z|, gives identification with arbitrary tails; selection merely increasing in |z| on each side does not. (3) For Gaussian effects two standard errors leave the exact duality (m, v) <-> (-st m/v, s^2 t^2/v); three certify a Gaussian law against every alternative; step selection identifies from one standard error; discrete designs such as standard errors proportional to n^(-1/2) identify arbitrary laws. (4) Two precision bands have equal published z-distributions if and only if every effect is zero, giving an exact permutation Kolmogorov-Smirnov test with a power bound; no test has uniform power over all selection rules. Example: effect laws with means -0.691, 0 and 0.691 give identical published results at standard errors 1 and 2.</p><p><strong>Practical reading.</strong> Applied fits use step selection, which is identified anyway; Andrews and Kasy's Proposition 3 is unaffected and independently re-proved; no published estimate changes. With two standard errors and an unrestricted publication rule, the density ratio alone does not pin down the effect distribution.</p><p><strong>Credit.</strong> Andrews and Kasy (model, interval theorem, step-function identification); Ganong, Garg and Kasy (two-standard-error illustration, Appendix F band plots); Chabe-Ferret (noted the missing uniqueness step); Card and Krueger, Stanley, Egger et al. (size-significance tests); Jamison (product scalings); Azzalini (skew-normal); Massart (DKW constant); Miao et al. and d'Haultfoeuille (shadow variables).</p><p><strong>Scope and assurance.</strong> Scope: the maintained Andrews-Kasy model (known standard errors, Gaussian sampling error, effects independent of precision, one publication rule for all designs). How often meta-analyses have few standard-error levels is not measured; no empirical re-analysis; no power comparison with Egger or PET tests. Unrefereed candidate. Assurance: internal AI-assisted review only: a Claude review panel covering five reviewer roles, a Claude re-review of the revision, a Codex (gpt-6-astra) adversarial review of the original and a Codex audit of the new and rewritten proofs; replayed checks from a fresh copy under python -O. These are AI-assisted checks, not human peer review. Author: Anonymous. Text CC0-1.0; code MIT.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-03",
+ "doi": "10.5281/zenodo.24786476",
+ "keywords": [
+  "publication bias",
+  "selection models",
+  "meta-analysis",
+  "identification",
+  "standard errors",
+  "empirical Bayes",
+  "permutation test",
+  "Kolmogorov-Smirnov test"
+ ],
+ "notes": "Code (*.py, tools/*.py and the CI workflow) is MIT; prose, manuscript, figure, outputs, example data and records are CC0-1.0.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/two-precision-publication-bias/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/two-precision-publication-bias/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1257/aer.20180310",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.3982/ECTA22935",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.jeconom.2009.06.005",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1136/bmj.315.7109.629",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.3386/w35403",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/ss/1177011364",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/ss/1177013012",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/BF00532864",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1080/02331888.2021.1893728",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/aop/1176990746",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1080/01621459.2015.1105808",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1145/3592389",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1093/biomet/asw016",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1002/bimj.201000240",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1111/j.0950-0804.2005.00250.x",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1111/j.1468-0084.2007.00487.x",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/BF02294384",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "https://www.jstor.org/stable/4615982",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://eml.berkeley.edu/~card/papers/time%20minwage.pdf",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://chabefer.github.io/STCI/meta.html",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2512.13622",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://www.numdam.org/item/SBCD_1959-1960__4__A5_0/",
+   "relation": "references",
+   "scheme": "url"
+  }
+ ]
+}
